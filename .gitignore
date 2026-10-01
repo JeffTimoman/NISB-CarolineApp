@@ -10,3 +10,4 @@ web.db
 # instance folder
 instance/
 migrations/
+webapp/pdf/

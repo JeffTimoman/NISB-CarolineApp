@@ -1,0 +1,1253 @@
+[
+  {
+    "BRANCH_CODE": "VTR",
+    "START_TIME": "Sat Aug 1 01:00:00 UTC 2026",
+    "END_TIME": "Sat Aug 1 10:00:00 UTC 2026",
+    "MIN": "12.40 b/s",
+    "MAX": "588.76 kb/s",
+    "MEAN": "40.57 kb/s",
+    "95TH_PERCENT": "291.68 kb/s"
+  },
+  {
+    "BRANCH_CODE": "ISM",
+    "START_TIME": "Mon Aug 10 01:00:00 UTC 2026",
+    "END_TIME": "Mon Aug 10 10:00:00 UTC 2026",
+    "MIN": "221.07 b/s",
+    "MAX": "10.51 Mb/s",
+    "MEAN": "68142 kb/s",
+    "95TH_PERCENT": "3.20 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "VTR",
+    "START_TIME": "Mon Aug 10 01:00:00 UTC 2026",
+    "END_TIME": "Mon Aug 10 10:00:00 UTC 2026",
+    "MIN": "41.20 b/s",
+    "MAX": "7.81 Mb/s",
+    "MEAN": "273.56 kb/s",
+    "95TH_PERCENT": "1.71 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "ISM",
+    "START_TIME": "Tue Aug 11 01:00:00 UTC 2026",
+    "END_TIME": "Tue Aug 11 10:00:00 UTC 2026",
+    "MIN": "34.67 b/s",
+    "MAX": "4.45 Mb/s",
+    "MEAN": "121.48 kb/s",
+    "95TH_PERCENT": "559.44 kb/s"
+  },
+  {
+    "BRANCH_CODE": "VTR",
+    "START_TIME": "Wed Aug 12 01:00:00 UTC 2026",
+    "END_TIME": "Wed Aug 12 10:00:00 UTC 2026",
+    "MIN": "1.64 kb/s",
+    "MAX": "13.13 Mb/s",
+    "MEAN": "430.01 kb/s",
+    "95TH_PERCENT": "1.90 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "VTR",
+    "START_TIME": "Thu Aug 13 01:00:00 UTC 2026",
+    "END_TIME": "Thu Aug 13 10:00:00 UTC 2026",
+    "MIN": "22.67 b/s",
+    "MAX": "5.97 Mb/s",
+    "MEAN": "314.54 kb/s",
+    "95TH_PERCENT": "1.84 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "ISM",
+    "START_TIME": "Fri Aug 14 01:00:00 UTC 2026",
+    "END_TIME": "Fri Aug 14 10:00:00 UTC 2026",
+    "MIN": "212.40 b/s",
+    "MAX": "658 Mb/s",
+    "MEAN": "294.56 kb/s",
+    "95TH_PERCENT": "1.00 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "VTR",
+    "START_TIME": "Fri Aug 14 01:00:00 UTC 2026",
+    "END_TIME": "Fri Aug 14 10:00:00 UTC 2026",
+    "MIN": "48.13 b/s",
+    "MAX": "10.76 Mb/s",
+    "MEAN": "20182 kb/s",
+    "95TH_PERCENT": "984.86 kb/s"
+  },
+  {
+    "BRANCH_CODE": "VTR",
+    "START_TIME": "Sat Aug 15 01:00:00 UTC 2026",
+    "END_TIME": "Sat Aug 15 10:00:00 UTC 2026",
+    "MIN": "3.52 kb/s",
+    "MAX": "883.97 kb/s",
+    "MEAN": "46.55 kb/s",
+    "95TH_PERCENT": "300.36 kb/s"
+  },
+  {
+    "BRANCH_CODE": "ISM",
+    "START_TIME": "Sat Aug 15 01:00:00 UTC 2026",
+    "END_TIME": "Sat Aug 15 10:00:00 UTC 2026",
+    "MIN": "18.67 b/s",
+    "MAX": "565.73 kb/s",
+    "MEAN": "3.81 kb/s",
+    "95TH_PERCENT": "7.63 kb/s"
+  },
+  {
+    "BRANCH_CODE": "VTR",
+    "START_TIME": "Sun Aug 16 01:00:00 UTC 2026",
+    "END_TIME": "Sun Aug 16 10:00:00 UTC 2026",
+    "MIN": "36.80 b/s",
+    "MAX": "613.37 kb/s",
+    "MEAN": "47.31 kb/s",
+    "95TH_PERCENT": "297.65 kb/s"
+  },
+  {
+    "BRANCH_CODE": "",
+    "START_TIME": "Mon Aug 17 01:00:00 UTC 2026",
+    "END_TIME": "Mon Aug 17 10:00:00 UTC 2026",
+    "MIN": "13 b/s",
+    "MAX": "132.77 kb/s",
+    "MEAN": "1.80 kb/s",
+    "95TH_PERCENT": "5.52 kb/s"
+  },
+  {
+    "BRANCH_CODE": "ISM",
+    "START_TIME": "Tue Aug 18 01:00:00 UTC 2026",
+    "END_TIME": "Tue Aug 18 10:00:00 UTC 2026",
+    "MIN": "44.00 b/s",
+    "MAX": "31.80 Mb/s",
+    "MEAN": "469.39 kb/s",
+    "95TH_PERCENT": "1.53 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "VTR",
+    "START_TIME": "Tue Aug 18 01:00:00 UTC 2026",
+    "END_TIME": "Tue Aug 18 10:00:00 UTC 2026",
+    "MIN": "34.67 b/s",
+    "MAX": "32.21 Mb/s",
+    "MEAN": "295.42 kb/s",
+    "95TH_PERCENT": "1.01 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "VTR",
+    "START_TIME": "Wed Aug 19 01:00:00 UTC 2026",
+    "END_TIME": "Wed Aug 19 10:00:00 UTC 2026",
+    "MIN": "151.20 b/s",
+    "MAX": "8.61 Mb/s",
+    "MEAN": "583.15 kb/s",
+    "95TH_PERCENT": "2.84 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "VTR",
+    "START_TIME": "Sun Aug 2 01:00:00 UTC 2026",
+    "END_TIME": "Sun Aug 2 10:00:00 UTC 2026",
+    "MIN": "34.67 b/s",
+    "MAX": "441.43 kb/s",
+    "MEAN": "40.39 kb/s",
+    "95TH_PERCENT": "292.43 kb/s"
+  },
+  {
+    "BRANCH_CODE": "ISM",
+    "START_TIME": "Sun Aug 2 01:00:00 UTC 2026",
+    "END_TIME": "Sun Aug 2 10:00:00 UTC 2026",
+    "MIN": "18.67 b/s",
+    "MAX": "7.63 Mb/s",
+    "MEAN": "20.29 kb/s",
+    "95TH_PERCENT": "7.52 kb/s"
+  },
+  {
+    "BRANCH_CODE": "ISM",
+    "START_TIME": "Thu Aug 20 01:00:00 UTC 2026",
+    "END_TIME": "Thu Aug 20 10:00:00 UTC 2026",
+    "MIN": "136.80 b/s",
+    "MAX": "16.69 Mb/s",
+    "MEAN": "287.33 kb/s",
+    "95TH_PERCENT": "1.33 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "ISM",
+    "START_TIME": "Mon Aug 24 01:00:00 UTC 2026",
+    "END_TIME": "Mon Aug 24 10:00:00 UTC 2026",
+    "MIN": "4.92 kb/s",
+    "MAX": "10.28 Mb/s",
+    "MEAN": "470.72 kb/s",
+    "95TH_PERCENT": "1.92 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "VTR",
+    "START_TIME": "Mon Aug 24 01:00:00 UTC 2026",
+    "END_TIME": "Mon Aug 24 10:00:00 UTC 2026",
+    "MIN": "386.93 b/s",
+    "MAX": "797 Mb/s",
+    "MEAN": "178.89 kb/s",
+    "95TH_PERCENT": "586.21 kb/s"
+  },
+  {
+    "BRANCH_CODE": "ISM",
+    "START_TIME": "Tue Aug 25 01:00:00 UTC 2026",
+    "END_TIME": "Tue Aug 25 10:00:00 UTC 2026",
+    "MIN": "617.33 b/s",
+    "MAX": "347.97 kb/s",
+    "MEAN": "14.09 kb/s",
+    "95TH_PERCENT": "33.75 kb/s"
+  },
+  {
+    "BRANCH_CODE": "VTR",
+    "START_TIME": "Wed Aug 26 01:00:00 UTC 2026",
+    "END_TIME": "Wed Aug 26 10:00:00 UTC 2026",
+    "MIN": "460.13 b/s",
+    "MAX": "13.12 Mb/s",
+    "MEAN": "620.92 kb/s",
+    "95TH_PERCENT": "2.90 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "VTR",
+    "START_TIME": "Thu Aug 27 01:00:00 UTC 2026",
+    "END_TIME": "Thu Aug 27 10:00:00 UTC 2026",
+    "MIN": "74.13 b/s",
+    "MAX": "22.54 Mb/s",
+    "MEAN": "542.37 kb/s",
+    "95TH_PERCENT": "2.41 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "VTR",
+    "START_TIME": "Fri Aug 28 01:00:00 UTC 2026",
+    "END_TIME": "Fri Aug 28 10:00:00 UTC 2026",
+    "MIN": "149 kb/s",
+    "MAX": "689 Mb/s",
+    "MEAN": "420.24 kb/s",
+    "95TH_PERCENT": "2.05 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "ISM",
+    "START_TIME": "Fri Aug 28 01:00:00 UTC 2026",
+    "END_TIME": "Fri Aug 28 10:00:00 UTC 2026",
+    "MIN": "3.65 kb/s",
+    "MAX": "5.93 Mb/s",
+    "MEAN": "256.21 kb/s",
+    "95TH_PERCENT": "944.43 kb/s"
+  },
+  {
+    "BRANCH_CODE": "VTR",
+    "START_TIME": "Mon Aug 3 01:00:00 UTC 2026",
+    "END_TIME": "Mon Aug 3 10:00:00 UTC 2026",
+    "MIN": "370.00 b/s",
+    "MAX": "13.52 Mb/s",
+    "MEAN": "762.50 kb/s",
+    "95TH_PERCENT": "2.91 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "ISM",
+    "START_TIME": "Mon Aug 31 01:00:00 UTC 2026",
+    "END_TIME": "Mon Aug 31 10:00:00 UTC 2026",
+    "MIN": "76.27 b/s",
+    "MAX": "10.36 Mb/s",
+    "MEAN": "545.71 kb/s",
+    "95TH_PERCENT": "2.18 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "VTR",
+    "START_TIME": "Mon Aug 31 01:00:00 UTC 2026",
+    "END_TIME": "Mon Aug 31 10:00:00 UTC 2026",
+    "MIN": "210.13 b/s",
+    "MAX": "7.83 Mb/s",
+    "MEAN": "323.71 kb/s",
+    "95TH_PERCENT": "1.58 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "VTR",
+    "START_TIME": "Tue Aug 4 01:00:00 UTC 2026",
+    "END_TIME": "Tue Aug 4 10:00:00 UTC 2026",
+    "MIN": "283.47 b/s",
+    "MAX": "6.64 Mb/s",
+    "MEAN": "732.42 kb/s",
+    "95TH_PERCENT": "2.61 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "VTR",
+    "START_TIME": "Wed Aug 5 01:00:00 UTC 2026",
+    "END_TIME": "Wed Aug 5 10:00:00 UTC 2026",
+    "MIN": "322.40 b/s",
+    "MAX": "24.63 Mb/s",
+    "MEAN": "722.07 kb/s",
+    "95TH_PERCENT": "2.82 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "ISM",
+    "START_TIME": "Wed Aug 5 01:00:00 UTC 2026",
+    "END_TIME": "Wed Aug 5 10:00:00 UTC 2026",
+    "MIN": "2.02 kb/s",
+    "MAX": "5.74 Mb/s",
+    "MEAN": "143.49 kb/s",
+    "95TH_PERCENT": "672.15 kb/s"
+  },
+  {
+    "BRANCH_CODE": "VTR",
+    "START_TIME": "Thu Aug 6 01:00:00 UTC 2026",
+    "END_TIME": "Thu Aug 6 10:00:00 UTC 2026",
+    "MIN": "649.20 b/s",
+    "MAX": "11.09 Mb/s",
+    "MEAN": "1.00 Mb/s",
+    "95TH_PERCENT": "4.25 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "ISM",
+    "START_TIME": "Thu Aug 6 01:00:00 UTC 2026",
+    "END_TIME": "Thu Aug 6 10:00:00 UTC 2026",
+    "MIN": "2.23 kb/s",
+    "MAX": "6.99 Mb/s",
+    "MEAN": "150.01 kb/s",
+    "95TH_PERCENT": "549.53 kb/s"
+  },
+  {
+    "BRANCH_CODE": "VTR",
+    "START_TIME": "Fri Aug 7 01:00:00 UTC 2026",
+    "END_TIME": "Fri Aug 7 10:00:00 UTC 2026",
+    "MIN": "23.20 b/s",
+    "MAX": "745 Mb/s",
+    "MEAN": "546.91 kb/s",
+    "95TH_PERCENT": "2.88 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "ISM",
+    "START_TIME": "Sat Aug 8 01:00:00 UTC 2026",
+    "END_TIME": "Sat Aug 8 10:00:00 UTC 2026",
+    "MIN": "137.73 b/s",
+    "MAX": "6766 kb/s",
+    "MEAN": "58.72 kb/s",
+    "95TH_PERCENT": "316.10 kb/s"
+  },
+  {
+    "BRANCH_CODE": "VTR",
+    "START_TIME": "Sat Aug 8 01:00:00 UTC 2026",
+    "END_TIME": "Sat Aug 8 10:00:00 UTC 2026",
+    "MIN": "18.67 b/s",
+    "MAX": "64612 kb/s",
+    "MEAN": "5.21 kb/s",
+    "95TH_PERCENT": "7.56 kb/s"
+  },
+  {
+    "BRANCH_CODE": "VTR",
+    "START_TIME": "Sun Aug 9 01:00:00 UTC 2026",
+    "END_TIME": "Sun Aug 9 10:00:00 UTC 2026",
+    "MIN": "56.53 b/s",
+    "MAX": "718.85 kb/s",
+    "MEAN": "48.53 kb/s",
+    "95TH_PERCENT": "304.48 kb/s"
+  },
+  {
+    "BRANCH_CODE": "",
+    "START_TIME": "Sun Aug 9 01:00:00 UTC 2026",
+    "END_TIME": "Sun Aug 9 10:00:00 UTC 2026",
+    "MIN": "18.67 b/s",
+    "MAX": "2761 kb/s",
+    "MEAN": "1.38 kb/s",
+    "95TH_PERCENT": "4.74 kb/s"
+  },
+  {
+    "BRANCH_CODE": "JBR",
+    "START_TIME": "Sat Aug 1 01:00:00 UTC 2026",
+    "END_TIME": "Sat Aug 1 10:00:00 UTC 2026",
+    "MIN": "123.60 b/s",
+    "MAX": "246.68 kb/s",
+    "MEAN": "2.62 kb/s",
+    "95TH_PERCENT": "8.39 kb/s"
+  },
+  {
+    "BRANCH_CODE": "SMD",
+    "START_TIME": "Sat Aug 1 01:00:00 UTC 2026",
+    "END_TIME": "Sat Aug 1 10:00:00 UTC 2026",
+    "MIN": "490.00 b/s",
+    "MAX": "165.08 kb/s",
+    "MEAN": "14.75 kb/s",
+    "95TH_PERCENT": "50.07 kb/s"
+  },
+  {
+    "BRANCH_CODE": "SMD",
+    "START_TIME": "Mon Aug 10 01:00:00 UTC 2026",
+    "END_TIME": "Mon Aug 10 10:00:00 UTC 2026",
+    "MIN": "629.33 b/s",
+    "MAX": "14.81 Mb/s",
+    "MEAN": "765.60 kb/s",
+    "95TH_PERCENT": "2.25 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "SMD",
+    "START_TIME": "Tue Aug 11 01:00:00 UTC 2026",
+    "END_TIME": "Tue Aug 11 10:00:00 UTC 2026",
+    "MIN": "1.35 kb/s",
+    "MAX": "15.03 Mb/s",
+    "MEAN": "787.85 kb/s",
+    "95TH_PERCENT": "2.81 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "JBR",
+    "START_TIME": "Wed Aug 12 01:00:00 UTC 2026",
+    "END_TIME": "Wed Aug 12 10:00:00 UTC 2026",
+    "MIN": "279.07 b/s",
+    "MAX": "14.48 Mb/s",
+    "MEAN": "487.06 kb/s",
+    "95TH_PERCENT": "1.91 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "JBR",
+    "START_TIME": "Thu Aug 13 01:00:00 UTC 2026",
+    "END_TIME": "Thu Aug 13 10:00:00 UTC 2026",
+    "MIN": "25.73 b/s",
+    "MAX": "786 Mb/s",
+    "MEAN": "455.46 kb/s",
+    "95TH_PERCENT": "2.06 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "SMD",
+    "START_TIME": "Thu Aug 13 01:00:00 UTC 2026",
+    "END_TIME": "Thu Aug 13 10:00:00 UTC 2026",
+    "MIN": "18.42 kb/s",
+    "MAX": "12.40 Mb/s",
+    "MEAN": "723.82 kb/s",
+    "95TH_PERCENT": "2.63 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "JBR",
+    "START_TIME": "Sat Aug 15 01:00:00 UTC 2026",
+    "END_TIME": "Sat Aug 15 10:00:00 UTC 2026",
+    "MIN": "6.93 b/s",
+    "MAX": "337.89 kb/s",
+    "MEAN": "736 kb/s",
+    "95TH_PERCENT": "18.47 kb/s"
+  },
+  {
+    "BRANCH_CODE": "SMD",
+    "START_TIME": "Sat Aug 15 01:00:00 UTC 2026",
+    "END_TIME": "Sat Aug 15 10:00:00 UTC 2026",
+    "MIN": "1.38 kb/s",
+    "MAX": "6413 kb/s",
+    "MEAN": "8.03 kb/s",
+    "95TH_PERCENT": "20.89 kb/s"
+  },
+  {
+    "BRANCH_CODE": "JBR",
+    "START_TIME": "Sun Aug 16 01:00:00 UTC 2026",
+    "END_TIME": "Sun Aug 16 10:00:00 UTC 2026",
+    "MIN": "293.20 b/s",
+    "MAX": "335.10 kb/s",
+    "MEAN": "763 kb/s",
+    "95TH_PERCENT": "17.95 kb/s"
+  },
+  {
+    "BRANCH_CODE": "SMD",
+    "START_TIME": "Sun Aug 16 01:00:00 UTC 2026",
+    "END_TIME": "Sun Aug 16 10:00:00 UTC 2026",
+    "MIN": "31.20 b/s",
+    "MAX": "165.18 kb/s",
+    "MEAN": "740 kb/s",
+    "95TH_PERCENT": "17.83 kb/s"
+  },
+  {
+    "BRANCH_CODE": "SMD",
+    "START_TIME": "Mon Aug 17 01:00:00 UTC 2026",
+    "END_TIME": "Mon Aug 17 10:00:00 UTC 2026",
+    "MIN": "680.13 b/s",
+    "MAX": "167.03 kb/s",
+    "MEAN": "7.70 kb/s",
+    "95TH_PERCENT": "18.75 kb/s"
+  },
+  {
+    "BRANCH_CODE": "JBR",
+    "START_TIME": "Tue Aug 18 01:00:00 UTC 2026",
+    "END_TIME": "Tue Aug 18 10:00:00 UTC 2026",
+    "MIN": "69.33 b/s",
+    "MAX": "10.00 Mb/s",
+    "MEAN": "703.20 kb/s",
+    "95TH_PERCENT": "2.81 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "SMD",
+    "START_TIME": "Tue Aug 18 01:00:00 UTC 2026",
+    "END_TIME": "Tue Aug 18 10:00:00 UTC 2026",
+    "MIN": "903.87 b/s",
+    "MAX": "15.93 Mb/s",
+    "MEAN": "677.06 kb/s",
+    "95TH_PERCENT": "2.58 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "JBR",
+    "START_TIME": "Wed Aug 19 01:00:00 UTC 2026",
+    "END_TIME": "Wed Aug 19 10:00:00 UTC 2026",
+    "MIN": "36.80 b/s",
+    "MAX": "16.49 Mb/s",
+    "MEAN": "911.06 kb/s",
+    "95TH_PERCENT": "4.28 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "JBR",
+    "START_TIME": "Sun Aug 2 01:00:00 UTC 2026",
+    "END_TIME": "Sun Aug 2 10:00:00 UTC 2026",
+    "MIN": "418.00 b/s",
+    "MAX": "224.53 kb/s",
+    "MEAN": "2.81 kb/s",
+    "95TH_PERCENT": "8.84 kb/s"
+  },
+  {
+    "BRANCH_CODE": "JBR",
+    "START_TIME": "Thu Aug 20 01:00:00 UTC 2026",
+    "END_TIME": "Thu Aug 20 10:00:00 UTC 2026",
+    "MIN": "274.27 b/s",
+    "MAX": "8.46 Mb/s",
+    "MEAN": "334.69 kb/s",
+    "95TH_PERCENT": "1.73 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "SMD",
+    "START_TIME": "Mon Aug 24 01:00:00 UTC 2026",
+    "END_TIME": "Mon Aug 24 10:00:00 UTC 2026",
+    "MIN": "627.47 b/s",
+    "MAX": "14.05 Mb/s",
+    "MEAN": "796.02 kb/s",
+    "95TH_PERCENT": "3.01 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "JBR",
+    "START_TIME": "Tue Aug 25 01:00:00 UTC 2026",
+    "END_TIME": "Tue Aug 25 10:00:00 UTC 2026",
+    "MIN": "322.80 b/s",
+    "MAX": "220.18 kb/s",
+    "MEAN": "2.61 kb/s",
+    "95TH_PERCENT": "7.62 kb/s"
+  },
+  {
+    "BRANCH_CODE": "SMD",
+    "START_TIME": "Tue Aug 25 01:00:00 UTC 2026",
+    "END_TIME": "Tue Aug 25 10:00:00 UTC 2026",
+    "MIN": "1.08 kb/s",
+    "MAX": "59.03 kb/s",
+    "MEAN": "3.43 kb/s",
+    "95TH_PERCENT": "11.56 kb/s"
+  },
+  {
+    "BRANCH_CODE": "SMD",
+    "START_TIME": "Wed Aug 26 01:00:00 UTC 2026",
+    "END_TIME": "Wed Aug 26 10:00:00 UTC 2026",
+    "MIN": "5 kb/s",
+    "MAX": "14.17 Mb/s",
+    "MEAN": "120 Mb/s",
+    "95TH_PERCENT": "5.42 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "JBR",
+    "START_TIME": "Thu Aug 27 01:00:00 UTC 2026",
+    "END_TIME": "Thu Aug 27 10:00:00 UTC 2026",
+    "MIN": "838.13 b/s",
+    "MAX": "745 Mb/s",
+    "MEAN": "336.88 kb/s",
+    "95TH_PERCENT": "1.38 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "JBR",
+    "START_TIME": "Fri Aug 28 01:00:00 UTC 2026",
+    "END_TIME": "Fri Aug 28 10:00:00 UTC 2026",
+    "MIN": "878.13 b/s",
+    "MAX": "9.25 Mb/s",
+    "MEAN": "449.06 kb/s",
+    "95TH_PERCENT": "1.98 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "JBR",
+    "START_TIME": "Mon Aug 3 01:00:00 UTC 2026",
+    "END_TIME": "Mon Aug 3 10:00:00 UTC 2026",
+    "MIN": "51.33 b/s",
+    "MAX": "13.86 Mb/s",
+    "MEAN": "50147 kb/s",
+    "95TH_PERCENT": "2.36 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "SMD",
+    "START_TIME": "Mon Aug 3 01:00:00 UTC 2026",
+    "END_TIME": "Mon Aug 3 10:00:00 UTC 2026",
+    "MIN": "296.27 b/s",
+    "MAX": "24.60 Mb/s",
+    "MEAN": "726.33 kb/s",
+    "95TH_PERCENT": "2.23 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "JBR",
+    "START_TIME": "Mon Aug 31 01:00:00 UTC 2026",
+    "END_TIME": "Mon Aug 31 10:00:00 UTC 2026",
+    "MIN": "368.27 b/s",
+    "MAX": "765 Mb/s",
+    "MEAN": "673.43 kb/s",
+    "95TH_PERCENT": "2.13 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "JBR",
+    "START_TIME": "Tue Aug 4 01:00:00 UTC 2026",
+    "END_TIME": "Tue Aug 4 10:00:00 UTC 2026",
+    "MIN": "25.73 b/s",
+    "MAX": "8.79 Mb/s",
+    "MEAN": "456.69 kb/s",
+    "95TH_PERCENT": "1.98 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "SMD",
+    "START_TIME": "Tue Aug 4 01:00:00 UTC 2026",
+    "END_TIME": "Tue Aug 4 10:00:00 UTC 2026",
+    "MIN": "142 kb/s",
+    "MAX": "10.95 Mb/s",
+    "MEAN": "837.70 kb/s",
+    "95TH_PERCENT": "2.54 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "JBR",
+    "START_TIME": "Wed Aug 5 01:00:00 UTC 2026",
+    "END_TIME": "Wed Aug 5 10:00:00 UTC 2026",
+    "MIN": "115.20 b/s",
+    "MAX": "11.57 Mb/s",
+    "MEAN": "347.25 kb/s",
+    "95TH_PERCENT": "1.27 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "SMD",
+    "START_TIME": "Wed Aug 5 01:00:00 UTC 2026",
+    "END_TIME": "Wed Aug 5 10:00:00 UTC 2026",
+    "MIN": "243.73 b/s",
+    "MAX": "11.45 Mb/s",
+    "MEAN": "835.11 kb/s",
+    "95TH_PERCENT": "2.57 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "JBR",
+    "START_TIME": "Thu Aug 6 01:00:00 UTC 2026",
+    "END_TIME": "Thu Aug 6 10:00:00 UTC 2026",
+    "MIN": "37.33 b/s",
+    "MAX": "8.79 Mb/s",
+    "MEAN": "396.11 kb/s",
+    "95TH_PERCENT": "1.75 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "JBR",
+    "START_TIME": "Fri Aug 7 01:00:00 UTC 2026",
+    "END_TIME": "Fri Aug 7 10:00:00 UTC 2026",
+    "MIN": "424.40 b/s",
+    "MAX": "10.93 Mb/s",
+    "MEAN": "421.88 kb/s",
+    "95TH_PERCENT": "1.78 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "SMD",
+    "START_TIME": "Fri Aug 7 01:00:00 UTC 2026",
+    "END_TIME": "Fri Aug 7 10:00:00 UTC 2026",
+    "MIN": "25.11 kb/s",
+    "MAX": "14.28 Mb/s",
+    "MEAN": "629.58 kb/s",
+    "95TH_PERCENT": "2.17 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "JBR",
+    "START_TIME": "Sat Aug 8 01:00:00 UTC 2026",
+    "END_TIME": "Sat Aug 8 10:00:00 UTC 2026",
+    "MIN": "356.00 b/s",
+    "MAX": "213.88 kb/s",
+    "MEAN": "2.82 kb/s",
+    "95TH_PERCENT": "10.95 kb/s"
+  },
+  {
+    "BRANCH_CODE": "SMD",
+    "START_TIME": "Sat Aug 8 01:00:00 UTC 2026",
+    "END_TIME": "Sat Aug 8 10:00:00 UTC 2026",
+    "MIN": "46.80 b/s",
+    "MAX": "230.56 kb/s",
+    "MEAN": "22.21 kb/s",
+    "95TH_PERCENT": "68.11 kb/s"
+  },
+  {
+    "BRANCH_CODE": "JBR",
+    "START_TIME": "Sun Aug 9 01:00:00 UTC 2026",
+    "END_TIME": "Sun Aug 9 10:00:00 UTC 2026",
+    "MIN": "381.20 b/s",
+    "MAX": "68.04 kb/s",
+    "MEAN": "2.50 kb/s",
+    "95TH_PERCENT": "9.90 kb/s"
+  },
+  {
+    "BRANCH_CODE": "LAW",
+    "START_TIME": "Sat Aug 1 01:00:00 UTC 2026",
+    "END_TIME": "Sat Aug 1 10:00:00 UTC 2026",
+    "MIN": "2.92 kb/s",
+    "MAX": "2.57 Mb/s",
+    "MEAN": "33.29 kb/s",
+    "95TH_PERCENT": "50.51 kb/s"
+  },
+  {
+    "BRANCH_CODE": "LAW",
+    "START_TIME": "Mon Aug 10 01:00:00 UTC 2026",
+    "END_TIME": "Mon Aug 10 10:00:00 UTC 2026",
+    "MIN": "13.22 kb/s",
+    "MAX": "35.62 Mb/s",
+    "MEAN": "2.79 Mb/s",
+    "95TH_PERCENT": "8.57 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "KUT",
+    "START_TIME": "Mon Aug 10 01:00:00 UTC 2026",
+    "END_TIME": "Mon Aug 10 10:00:00 UTC 2026",
+    "MIN": "2.27 kb/s",
+    "MAX": "16.71 Mb/s",
+    "MEAN": "1.51 Mb/s",
+    "95TH_PERCENT": "417 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "LAW",
+    "START_TIME": "Tue Aug 11 01:00:00 UTC 2026",
+    "END_TIME": "Tue Aug 11 10:00:00 UTC 2026",
+    "MIN": "7.37 kb/s",
+    "MAX": "30.86 Mb/s",
+    "MEAN": "2.65 Mb/s",
+    "95TH_PERCENT": "7.64 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "LAW",
+    "START_TIME": "Wed Aug 12 01:00:00 UTC 2026",
+    "END_TIME": "Wed Aug 12 10:00:00 UTC 2026",
+    "MIN": "5.23 kb/s",
+    "MAX": "1743 Mb/s",
+    "MEAN": "2.11 Mb/s",
+    "95TH_PERCENT": "6.28 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "KUT",
+    "START_TIME": "Thu Aug 13 01:00:00 UTC 2026",
+    "END_TIME": "Thu Aug 13 10:00:00 UTC 2026",
+    "MIN": "89 kb/s",
+    "MAX": "11.27 Mb/s",
+    "MEAN": "1.92 Mb/s",
+    "95TH_PERCENT": "5.62 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "LAW",
+    "START_TIME": "Fri Aug 14 01:00:00 UTC 2026",
+    "END_TIME": "Fri Aug 14 10:00:00 UTC 2026",
+    "MIN": "6.46 kb/s",
+    "MAX": "13.06 Mb/s",
+    "MEAN": "2.03 Mb/s",
+    "95TH_PERCENT": "5.45 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "KUT",
+    "START_TIME": "Sat Aug 15 01:00:00 UTC 2026",
+    "END_TIME": "Sat Aug 15 10:00:00 UTC 2026",
+    "MIN": "504.80 b/s",
+    "MAX": "675 Mb/s",
+    "MEAN": "9198 kb/s",
+    "95TH_PERCENT": "208.31 kb/s"
+  },
+  {
+    "BRANCH_CODE": "KUT",
+    "START_TIME": "Sun Aug 16 01:00:00 UTC 2026",
+    "END_TIME": "Sun Aug 16 10:00:00 UTC 2026",
+    "MIN": "10.13 b/s",
+    "MAX": "3.57 Mb/s",
+    "MEAN": "4117 kb/s",
+    "95TH_PERCENT": "171.55 kb/s"
+  },
+  {
+    "BRANCH_CODE": "LAW",
+    "START_TIME": "Mon Aug 17 01:00:00 UTC 2026",
+    "END_TIME": "Mon Aug 17 10:00:00 UTC 2026",
+    "MIN": "35.33 b/s",
+    "MAX": "3.21 Mb/s",
+    "MEAN": "80.36 kb/s",
+    "95TH_PERCENT": "422.62 kb/s"
+  },
+  {
+    "BRANCH_CODE": "KUT",
+    "START_TIME": "Mon Aug 17 01:00:00 UTC 2026",
+    "END_TIME": "Mon Aug 17 10:00:00 UTC 2026",
+    "MIN": "785.07 b/s",
+    "MAX": "6.58 Mb/s",
+    "MEAN": "188.79 kb/s",
+    "95TH_PERCENT": "1.01 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "LAW",
+    "START_TIME": "Tue Aug 18 01:00:00 UTC 2026",
+    "END_TIME": "Tue Aug 18 10:00:00 UTC 2026",
+    "MIN": "19.08 kb/s",
+    "MAX": "28.24 Mb/s",
+    "MEAN": "2.92 Mb/s",
+    "95TH_PERCENT": "11.13 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "KUT",
+    "START_TIME": "Tue Aug 18 01:00:00 UTC 2026",
+    "END_TIME": "Tue Aug 18 10:00:00 UTC 2026",
+    "MIN": "1.22 kb/s",
+    "MAX": "1312 Mb/s",
+    "MEAN": "1.70 Mb/s",
+    "95TH_PERCENT": "5.39 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "LAW",
+    "START_TIME": "Wed Aug 19 01:00:00 UTC 2026",
+    "END_TIME": "Wed Aug 19 10:00:00 UTC 2026",
+    "MIN": "8.20 kb/s",
+    "MAX": "2701 Mb/s",
+    "MEAN": "2.49 Mb/s",
+    "95TH_PERCENT": "6.73 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "KUT",
+    "START_TIME": "Wed Aug 19 01:00:00 UTC 2026",
+    "END_TIME": "Wed Aug 19 10:00:00 UTC 2026",
+    "MIN": "268.67 b/s",
+    "MAX": "2417 Mb/s",
+    "MEAN": "2.33 Mb/s",
+    "95TH_PERCENT": "5.47 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "LAW",
+    "START_TIME": "Sun Aug 2 01:00:00 UTC 2026",
+    "END_TIME": "Sun Aug 2 10:00:00 UTC 2026",
+    "MIN": "194.40 b/s",
+    "MAX": "2.57 Mb/s",
+    "MEAN": "33.14 kb/s",
+    "95TH_PERCENT": "46.92 kb/s"
+  },
+  {
+    "BRANCH_CODE": "KUT",
+    "START_TIME": "Sun Aug 2 01:00:00 UTC 2026",
+    "END_TIME": "Sun Aug 2 10:00:00 UTC 2026",
+    "MIN": "1.22 kb/s",
+    "MAX": "5.31 Mb/s",
+    "MEAN": "81.02 kb/s",
+    "95TH_PERCENT": "222.64 kb/s"
+  },
+  {
+    "BRANCH_CODE": "LAW",
+    "START_TIME": "Thu Aug 20 01:00:00 UTC 2026",
+    "END_TIME": "Thu Aug 20 10:00:00 UTC 2026",
+    "MIN": "12.99 kb/s",
+    "MAX": "56.97 Mb/s",
+    "MEAN": "5.00 Mb/s",
+    "95TH_PERCENT": "11.98 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "KUT",
+    "START_TIME": "Thu Aug 20 01:00:00 UTC 2026",
+    "END_TIME": "Thu Aug 20 10:00:00 UTC 2026",
+    "MIN": "18.40 b/s",
+    "MAX": "11.25 Mb/s",
+    "MEAN": "2.05 Mb/s",
+    "95TH_PERCENT": "4.76 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "KUT",
+    "START_TIME": "Mon Aug 24 01:00:00 UTC 2026",
+    "END_TIME": "Mon Aug 24 10:00:00 UTC 2026",
+    "MIN": "283.47 b/s",
+    "MAX": "20.06 Mb/s",
+    "MEAN": "2.44 Mb/s",
+    "95TH_PERCENT": "6.63 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "LAW",
+    "START_TIME": "Tue Aug 25 01:00:00 UTC 2026",
+    "END_TIME": "Tue Aug 25 10:00:00 UTC 2026",
+    "MIN": "83.87 b/s",
+    "MAX": "6.81 Mb/s",
+    "MEAN": "70.72 kb/s",
+    "95TH_PERCENT": "136.71 kb/s"
+  },
+  {
+    "BRANCH_CODE": "KUT",
+    "START_TIME": "Tue Aug 25 01:00:00 UTC 2026",
+    "END_TIME": "Tue Aug 25 10:00:00 UTC 2026",
+    "MIN": "1.46 kb/s",
+    "MAX": "6.69 Mb/s",
+    "MEAN": "11010 kb/s",
+    "95TH_PERCENT": "258.07 kb/s"
+  },
+  {
+    "BRANCH_CODE": "KUT",
+    "START_TIME": "Wed Aug 26 01:00:00 UTC 2026",
+    "END_TIME": "Wed Aug 26 10:00:00 UTC 2026",
+    "MIN": "923.73 b/s",
+    "MAX": "13.68 Mb/s",
+    "MEAN": "2.42 Mb/s",
+    "95TH_PERCENT": "6.51 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "LAW",
+    "START_TIME": "Thu Aug 27 01:00:00 UTC 2026",
+    "END_TIME": "Thu Aug 27 10:00:00 UTC 2026",
+    "MIN": "5.27 kb/s",
+    "MAX": "7.28 Mb/s",
+    "MEAN": "1.96 Mb/s",
+    "95TH_PERCENT": "4.99 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "KUT",
+    "START_TIME": "Thu Aug 27 01:00:00 UTC 2026",
+    "END_TIME": "Thu Aug 27 10:00:00 UTC 2026",
+    "MIN": "119 kb/s",
+    "MAX": "14.30 Mb/s",
+    "MEAN": "2.30 Mb/s",
+    "95TH_PERCENT": "5.38 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "LAW",
+    "START_TIME": "Fri Aug 28 01:00:00 UTC 2026",
+    "END_TIME": "Fri Aug 28 10:00:00 UTC 2026",
+    "MIN": "6.97 kb/s",
+    "MAX": "32.16 Mb/s",
+    "MEAN": "4.51 Mb/s",
+    "95TH_PERCENT": "10.55 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "KUT",
+    "START_TIME": "Fri Aug 28 01:00:00 UTC 2026",
+    "END_TIME": "Fri Aug 28 10:00:00 UTC 2026",
+    "MIN": "122.80 b/s",
+    "MAX": "30.93 Mb/s",
+    "MEAN": "2.35 Mb/s",
+    "95TH_PERCENT": "5.84 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "LAW",
+    "START_TIME": "Mon Aug 3 01:00:00 UTC 2026",
+    "END_TIME": "Mon Aug 3 10:00:00 UTC 2026",
+    "MIN": "350.27 b/s",
+    "MAX": "25.15 Mb/s",
+    "MEAN": "2.05 Mb/s",
+    "95TH_PERCENT": "6.32 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "KUT",
+    "START_TIME": "Mon Aug 3 01:00:00 UTC 2026",
+    "END_TIME": "Mon Aug 3 10:00:00 UTC 2026",
+    "MIN": "7.59 kb/s",
+    "MAX": "13.00 Mb/s",
+    "MEAN": "1.98 Mb/s",
+    "95TH_PERCENT": "5.05 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "LAW",
+    "START_TIME": "Mon Aug 31 01:00:00 UTC 2026",
+    "END_TIME": "Mon Aug 31 10:00:00 UTC 2026",
+    "MIN": "6.96 kb/s",
+    "MAX": "20.28 Mb/s",
+    "MEAN": "2.49 Mb/s",
+    "95TH_PERCENT": "7.75 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "KUT",
+    "START_TIME": "Mon Aug 31 01:00:00 UTC 2026",
+    "END_TIME": "Mon Aug 31 10:00:00 UTC 2026",
+    "MIN": "80.51 kb/s",
+    "MAX": "20.40 Mb/s",
+    "MEAN": "2.16 Mb/s",
+    "95TH_PERCENT": "6.29 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "LAW",
+    "START_TIME": "Tue Aug 4 01:00:00 UTC 2026",
+    "END_TIME": "Tue Aug 4 10:00:00 UTC 2026",
+    "MIN": "21.30 kb/s",
+    "MAX": "18.35 Mb/s",
+    "MEAN": "2.01 Mb/s",
+    "95TH_PERCENT": "6.44 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "KUT",
+    "START_TIME": "Tue Aug 4 01:00:00 UTC 2026",
+    "END_TIME": "Tue Aug 4 10:00:00 UTC 2026",
+    "MIN": "102.13 b/s",
+    "MAX": "15.79 Mb/s",
+    "MEAN": "1.92 Mb/s",
+    "95TH_PERCENT": "4.91 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "LAW",
+    "START_TIME": "Wed Aug 5 01:00:00 UTC 2026",
+    "END_TIME": "Wed Aug 5 10:00:00 UTC 2026",
+    "MIN": "7.83 kb/s",
+    "MAX": "16.28 Mb/s",
+    "MEAN": "2.07 Mb/s",
+    "95TH_PERCENT": "6.04 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "KUT",
+    "START_TIME": "Wed Aug 5 01:00:00 UTC 2026",
+    "END_TIME": "Wed Aug 5 10:00:00 UTC 2026",
+    "MIN": "82.80 b/s",
+    "MAX": "16.06 Mb/s",
+    "MEAN": "1.50 Mb/s",
+    "95TH_PERCENT": "3.90 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "LAW",
+    "START_TIME": "Thu Aug 6 01:00:00 UTC 2026",
+    "END_TIME": "Thu Aug 6 10:00:00 UTC 2026",
+    "MIN": "62 kb/s",
+    "MAX": "13.18 Mb/s",
+    "MEAN": "2.10 Mb/s",
+    "95TH_PERCENT": "6.65 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "KUT",
+    "START_TIME": "Thu Aug 6 01:00:00 UTC 2026",
+    "END_TIME": "Thu Aug 6 10:00:00 UTC 2026",
+    "MIN": "4.67 kb/s",
+    "MAX": "24.59 Mb/s",
+    "MEAN": "1.96 Mb/s",
+    "95TH_PERCENT": "5.67 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "LAW",
+    "START_TIME": "Fri Aug 7 01:00:00 UTC 2026",
+    "END_TIME": "Fri Aug 7 10:00:00 UTC 2026",
+    "MIN": "3.16 kb/s",
+    "MAX": "12.99 Mb/s",
+    "MEAN": "1.88 Mb/s",
+    "95TH_PERCENT": "5.22 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "KUT",
+    "START_TIME": "Fri Aug 7 01:00:00 UTC 2026",
+    "END_TIME": "Fri Aug 7 10:00:00 UTC 2026",
+    "MIN": "432.27 b/s",
+    "MAX": "16.94 Mb/s",
+    "MEAN": "1.66 Mb/s",
+    "95TH_PERCENT": "5.33 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "KUT",
+    "START_TIME": "Sat Aug 8 01:00:00 UTC 2026",
+    "END_TIME": "Sat Aug 8 10:00:00 UTC 2026",
+    "MIN": "20.80 b/s",
+    "MAX": "667.81 kb/s",
+    "MEAN": "32.30 kb/s",
+    "95TH_PERCENT": "186.76 kb/s"
+  },
+  {
+    "BRANCH_CODE": "LAW",
+    "START_TIME": "Sun Aug 9 01:00:00 UTC 2026",
+    "END_TIME": "Sun Aug 9 10:00:00 UTC 2026",
+    "MIN": "59.87 b/s",
+    "MAX": "684 Mb/s",
+    "MEAN": "46.52 kb/s",
+    "95TH_PERCENT": "38.01 kb/s"
+  },
+  {
+    "BRANCH_CODE": "RJB",
+    "START_TIME": "Sat Aug 1 01:00:00 UTC 2026",
+    "END_TIME": "Sat Aug 1 10:00:00 UTC 2026",
+    "MIN": "12.27 b/s",
+    "MAX": "6.03 Mb/s",
+    "MEAN": "104.21 kb/s",
+    "95TH_PERCENT": "291.67 kb/s"
+  },
+  {
+    "BRANCH_CODE": "BDB",
+    "START_TIME": "Mon Aug 10 01:00:00 UTC 2026",
+    "END_TIME": "Mon Aug 10 10:00:00 UTC 2026",
+    "MIN": "26.02 kb/s",
+    "MAX": "32.43 Mb/s",
+    "MEAN": "3.83 Mb/s",
+    "95TH_PERCENT": "9.33 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "RJB",
+    "START_TIME": "Tue Aug 11 01:00:00 UTC 2026",
+    "END_TIME": "Tue Aug 11 10:00:00 UTC 2026",
+    "MIN": "137 kb/s",
+    "MAX": "42.85 Mb/s",
+    "MEAN": "3.79 Mb/s",
+    "95TH_PERCENT": "8.97 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "BDB",
+    "START_TIME": "Wed Aug 12 01:00:00 UTC 2026",
+    "END_TIME": "Wed Aug 12 10:00:00 UTC 2026",
+    "MIN": "4.47 kb/s",
+    "MAX": "78.82 Mb/s",
+    "MEAN": "4.77 Mb/s",
+    "95TH_PERCENT": "11.78 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "RJB",
+    "START_TIME": "Fri Aug 14 01:00:00 UTC 2026",
+    "END_TIME": "Fri Aug 14 10:00:00 UTC 2026",
+    "MIN": "53.01 kb/s",
+    "MAX": "92.35 Mb/s",
+    "MEAN": "4.61 Mb/s",
+    "95TH_PERCENT": "11.75 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "RJB",
+    "START_TIME": "Sat Aug 15 01:00:00 UTC 2026",
+    "END_TIME": "Sat Aug 15 10:00:00 UTC 2026",
+    "MIN": "5.98 kb/s",
+    "MAX": "589.35 kb/s",
+    "MEAN": "45.94 kb/s",
+    "95TH_PERCENT": "157.41 kb/s"
+  },
+  {
+    "BRANCH_CODE": "RJB",
+    "START_TIME": "Sun Aug 16 01:00:00 UTC 2026",
+    "END_TIME": "Sun Aug 16 10:00:00 UTC 2026",
+    "MIN": "5.83 kb/s",
+    "MAX": "882.46 kb/s",
+    "MEAN": "55.73 kb/s",
+    "95TH_PERCENT": "299.09 kb/s"
+  },
+  {
+    "BRANCH_CODE": "RJB",
+    "START_TIME": "Mon Aug 17 01:00:00 UTC 2026",
+    "END_TIME": "Mon Aug 17 10:00:00 UTC 2026",
+    "MIN": "6.54 kb/s",
+    "MAX": "67 Mb/s",
+    "MEAN": "53.29 kb/s",
+    "95TH_PERCENT": "289.62 kb/s"
+  },
+  {
+    "BRANCH_CODE": "RJB",
+    "START_TIME": "Tue Aug 18 01:00:00 UTC 2026",
+    "END_TIME": "Tue Aug 18 10:00:00 UTC 2026",
+    "MIN": "38.67 kb/s",
+    "MAX": "92.46 Mb/s",
+    "MEAN": "4.37 Mb/s",
+    "95TH_PERCENT": "10.85 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "BDB",
+    "START_TIME": "Wed Aug 19 01:00:00 UTC 2026",
+    "END_TIME": "Wed Aug 19 10:00:00 UTC 2026",
+    "MIN": "2.90 kb/s",
+    "MAX": "82.42 Mb/s",
+    "MEAN": "4.22 Mb/s",
+    "95TH_PERCENT": "10.46 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "RJB",
+    "START_TIME": "Thu Aug 20 01:00:00 UTC 2026",
+    "END_TIME": "Thu Aug 20 10:00:00 UTC 2026",
+    "MIN": "1.68 kb/s",
+    "MAX": "43.31 Mb/s",
+    "MEAN": "412 Mb/s",
+    "95TH_PERCENT": "9.93 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "BDB",
+    "START_TIME": "Mon Aug 24 01:00:00 UTC 2026",
+    "END_TIME": "Mon Aug 24 10:00:00 UTC 2026",
+    "MIN": "10.37 kb/s",
+    "MAX": "78.27 Mb/s",
+    "MEAN": "5.06 Mb/s",
+    "95TH_PERCENT": "10.68 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "BDB",
+    "START_TIME": "Tue Aug 25 01:00:00 UTC 2026",
+    "END_TIME": "Tue Aug 25 10:00:00 UTC 2026",
+    "MIN": "899.47 b/s",
+    "MAX": "23.03 Mb/s",
+    "MEAN": "691.99 kb/s",
+    "95TH_PERCENT": "3.01 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "RJB",
+    "START_TIME": "Wed Aug 26 01:00:00 UTC 2026",
+    "END_TIME": "Wed Aug 26 10:00:00 UTC 2026",
+    "MIN": "10.03 kb/s",
+    "MAX": "43.40 Mb/s",
+    "MEAN": "6.36 Mb/s",
+    "95TH_PERCENT": "14.74 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "RJB",
+    "START_TIME": "Thu Aug 27 01:00:00 UTC 2026",
+    "END_TIME": "Thu Aug 27 10:00:00 UTC 2026",
+    "MIN": "6.96 kb/s",
+    "MAX": "42.15 Mb/s",
+    "MEAN": "5.49 Mb/s",
+    "95TH_PERCENT": "12.39 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "RJB",
+    "START_TIME": "Fri Aug 28 01:00:00 UTC 2026",
+    "END_TIME": "Fri Aug 28 10:00:00 UTC 2026",
+    "MIN": "13.49 kb/s",
+    "MAX": "28.82 Mb/s",
+    "MEAN": "5.91 Mb/s",
+    "95TH_PERCENT": "13.75 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "BDB",
+    "START_TIME": "Mon Aug 3 01:00:00 UTC 2026",
+    "END_TIME": "Mon Aug 3 10:00:00 UTC 2026",
+    "MIN": "501.87 b/s",
+    "MAX": "63.49 Mb/s",
+    "MEAN": "4.02 Mb/s",
+    "95TH_PERCENT": "9.98 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "BDB",
+    "START_TIME": "Mon Aug 31 01:00:00 UTC 2026",
+    "END_TIME": "Mon Aug 31 10:00:00 UTC 2026",
+    "MIN": "15.43 kb/s",
+    "MAX": "38.64 Mb/s",
+    "MEAN": "642 Mb/s",
+    "95TH_PERCENT": "14.77 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "BDB",
+    "START_TIME": "Tue Aug 4 01:00:00 UTC 2026",
+    "END_TIME": "Tue Aug 4 10:00:00 UTC 2026",
+    "MIN": "3.00 kb/s",
+    "MAX": "39.66 Mb/s",
+    "MEAN": "3.79 Mb/s",
+    "95TH_PERCENT": "10.85 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "RJB",
+    "START_TIME": "Wed Aug 5 01:00:00 UTC 2026",
+    "END_TIME": "Wed Aug 5 10:00:00 UTC 2026",
+    "MIN": "1.55 kb/s",
+    "MAX": "56.72 Mb/s",
+    "MEAN": "4.49 Mb/s",
+    "95TH_PERCENT": "12.46 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "RJB",
+    "START_TIME": "Thu Aug 6 01:00:00 UTC 2026",
+    "END_TIME": "Thu Aug 6 10:00:00 UTC 2026",
+    "MIN": "72.54 kb/s",
+    "MAX": "43.51 Mb/s",
+    "MEAN": "3.71 Mb/s",
+    "95TH_PERCENT": "9.25 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "BDB",
+    "START_TIME": "Fri Aug 7 01:00:00 UTC 2026",
+    "END_TIME": "Fri Aug 7 10:00:00 UTC 2026",
+    "MIN": "5.56 kb/s",
+    "MAX": "47.82 Mb/s",
+    "MEAN": "3.91 Mb/s",
+    "95TH_PERCENT": "10.22 Mb/s"
+  },
+  {
+    "BRANCH_CODE": "RJB",
+    "START_TIME": "Sat Aug 8 01:00:00 UTC 2026",
+    "END_TIME": "Sat Aug 8 10:00:00 UTC 2026",
+    "MIN": "4.32 kb/s",
+    "MAX": "6.99 Mb/s",
+    "MEAN": "151.99 kb/s",
+    "95TH_PERCENT": "386.14 kb/s"
+  },
+  {
+    "BRANCH_CODE": "RJB",
+    "START_TIME": "Sun Aug 9 01:00:00 UTC 2026",
+    "END_TIME": "Sun Aug 9 10:00:00 UTC 2026",
+    "MIN": "2.98 kb/s",
+    "MAX": "5.31 Mb/s",
+    "MEAN": "107.90 kb/s",
+    "95TH_PERCENT": "179.53 kb/s"
+  }
+]
