@@ -1,82 +1,26 @@
+"""Convert the extractor's JSON rate fields to numeric kbps, preserving blanks."""
+import argparse
 import json
-import re
+from pathlib import Path
 
-
-FIELDS_TO_CONVERT = [
-    "MIN",
-    "MAX",
-    "MEAN",
-    "95TH_PERCENT",
-]
-
-
-def convert_to_kbps(value):
-    """
-    Convert:
-        34.67 b/s   -> 0.03467
-        918.72 kb/s -> 918.72
-        26.27 Mb/s  -> 26270
-        1.5 Gb/s    -> 1500000
-
-    Returns float.
-    """
-
-    if value is None:
-        return None
-
-    value = value.strip()
-
-    match = re.match(
-        r'^([\d.]+)\s*(b/s|kb/s|Mb/s|Gb/s)$',
-        value,
-        re.IGNORECASE
-    )
-
-    if not match:
-        raise ValueError(f"Unknown bandwidth format: {value}")
-
-    number = float(match.group(1))
-    unit = match.group(2).lower()
-
-    if unit == "b/s":
-        return number / 1000
-
-    elif unit == "kb/s":
-        return number
-
-    elif unit == "mb/s":
-        return number * 1000
-
-    elif unit == "gb/s":
-        return number * 1000000
-
-    raise ValueError(f"Unsupported unit: {unit}")
+from webdata.utils.bandwidth_v2 import FIELDS as FIELDS_TO_CONVERT, convert_to_kbps
 
 
 def convert_json(data):
-    for row in data:
-        for field in FIELDS_TO_CONVERT:
-            if field in row:
-                row[field] = round(convert_to_kbps(row[field]), 3)
-
-    return data
+    return [{**row, **{field: convert_to_kbps(row[field])
+                      for field in FIELDS_TO_CONVERT if field in row}}
+            for row in data]
 
 
 def main():
-    input_file = "bandwidth_data.json"
-    output_file = "output.json"
-
-    with open(input_file, "r", encoding="utf-8") as f:
-        data = json.load(f)
-
-    converted = convert_json(data)
-
-    with open(output_file, "w", encoding="utf-8") as f:
-        json.dump(converted, f, indent=2)
-
-    print(f"Converted {len(converted)} records.")
-    print(f"Saved to {output_file}")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('input', nargs='?', type=Path, default=Path(__file__).parent / 'bandwidth_data.json')
+    parser.add_argument('--output', type=Path, default=Path(__file__).parent / 'output.json')
+    args = parser.parse_args()
+    converted = convert_json(json.loads(args.input.read_text(encoding='utf-8')))
+    args.output.write_text(json.dumps(converted, indent=2), encoding='utf-8')
+    print(f'Converted {len(converted)} records. Saved to {args.output}')
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     main()

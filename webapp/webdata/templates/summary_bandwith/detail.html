@@ -38,5 +38,34 @@
         </div>
     </div>
 </div>
+{% if report %}
+<div class="container mt-4 mb-5">
+    <h4>Extraction results</h4>
+    <p>{{ report.file_count }} PDF(s): {{ report.counts.get('ok', 0) }} chart(s) extracted,
+        {{ report.counts.get('no_data', 0) }} with no source data,
+        {{ report.counts.get('error', 0) }} needing review.
+        CSV rates use kbps; times use {{ report.timezone }}.</p>
+    {% if report.counts.get('error', 0) %}
+    <div class="alert alert-danger">Some charts could not be read reliably. Their CSV values are blank and marked “error”. Review the source PDFs before using the report.</div>
+    {% endif %}
+    {% if report.counts.get('no_data', 0) %}
+    <div class="alert alert-warning">Charts labeled “No data” in the source are included with blank values, not zero.</div>
+    {% endif %}
+    <div class="table-responsive" style="max-height: 500px; overflow: auto;">
+        <table class="table table-striped table-sm">
+            <thead><tr><th>Source PDF / page</th><th>Branch</th><th>Start (WIB)</th><th>Status</th><th>Details</th></tr></thead>
+            <tbody>
+            {% for row in report.records %}
+                <tr>
+                    <td>{{ row.SOURCE_FILE }} / {{ row.PAGE }}</td>
+                    <td>{{ row.BRANCH_CODE }}</td><td>{{ row.START_TIME }}</td>
+                    <td>{{ row.STATUS }}</td><td>{{ row.DETAILS }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
 {% endblock %}
 

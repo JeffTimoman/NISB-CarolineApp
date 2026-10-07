@@ -6,6 +6,7 @@ from webdata.models import SummaryBandwith
 from webdata.utils.ocr import ocr_image, parse_ocr_result
 from webdata.utils.pdf import combine_pdfs, convert_pdf_to_png_parallel
 
+import json
 import shutil
 import os
 import csv
@@ -25,7 +26,7 @@ def upload_file():
     allowed_exts = ['.pdf']
     allowed_mimes = ['application/pdf']
 
-    pdf_folder = os.path.join(current_app.static_folder, Config.PDF_FOLDER_PATH)
+    pdf_folder = os.path.join(current_app.static_folder, current_app.config['PDF_FOLDER_PATH'])
     os.makedirs(pdf_folder, exist_ok=True)
 
     saved_pdf_paths = []
@@ -80,9 +81,9 @@ def generate_csv():
     if not generation:
         return jsonify({'error': 'Not found', 'details': f'No generation found for ID {generation_id}.'}), 404
 
-    pdf_folder = os.path.join(current_app.static_folder, Config.PDF_FOLDER_PATH)
-    temp_folder = os.path.join(current_app.static_folder, Config.TEMP_FOLDER)
-    csv_folder = os.path.join(current_app.static_folder, Config.CSV_FOLDER_PATH)
+    pdf_folder = os.path.join(current_app.static_folder, current_app.config['PDF_FOLDER_PATH'])
+    temp_folder = os.path.join(current_app.static_folder, current_app.config['TEMP_FOLDER'])
+    csv_folder = os.path.join(current_app.static_folder, current_app.config['CSV_FOLDER_PATH'])
     os.makedirs(temp_folder, exist_ok=True)
     os.makedirs(csv_folder, exist_ok=True)
 
@@ -164,4 +165,9 @@ def detail():
     if not generation:
         return "Generation not found", 404
 
-    return render_template('summary_bandwith/detail.html', generation=generation)
+    report = None
+    report_path = os.path.join(current_app.static_folder, current_app.config['CSV_FOLDER_PATH'], f'{generation.id}.json')
+    if os.path.isfile(report_path):
+        with open(report_path, encoding='utf-8') as source:
+            report = json.load(source)
+    return render_template('summary_bandwith/detail.html', generation=generation, report=report)

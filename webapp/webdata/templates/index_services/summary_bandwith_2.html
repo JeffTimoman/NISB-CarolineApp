@@ -1,0 +1,52 @@
+<div class="card">
+    <div class="card-header">Summary Bandwidth - BCAF 2</div>
+    <div class="card-body">
+        <form id="newFormatForm">
+            <label for="newFormatFiles" class="form-label">Upload Summary Bandwidth — new format</label>
+            <input class="form-control" type="file" id="newFormatFiles" name="pdf" accept=".pdf,application/pdf" multiple required>
+            <p class="form-text">Select multiple Grafana PDFs. CSV values use kbps; report times use WIB. “No data” charts are kept with blank values.</p>
+            <button type="submit" class="btn btn-primary" id="newFormatSubmit">Generate CSV</button>
+        </form>
+        <div id="newFormatFeedback" class="mt-3" role="status" aria-live="polite"></div>
+    </div>
+</div>
+<script>
+(() => {
+    const form = document.getElementById('newFormatForm');
+    const input = document.getElementById('newFormatFiles');
+    const button = document.getElementById('newFormatSubmit');
+    const feedback = document.getElementById('newFormatFeedback');
+    form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (!input.files.length) return;
+        const data = new FormData(form);
+        button.disabled = input.disabled = true;
+        feedback.className = 'mt-3 alert alert-info';
+        feedback.textContent = `Reading ${input.files.length} PDF(s)… Please keep this page open.`;
+        try {
+            const response = await fetch({{ url_for('summary_bandwith_2.generate_csv')|tojson }}, {method: 'POST', body: data});
+            const result = await response.json();
+            if (!response.ok) {
+                const issues = (result.issues || []).map(row => `${row.SOURCE_FILE}: ${row.DETAILS}`).join('\n');
+                throw new Error([result.error, result.details, issues].filter(Boolean).join('\n'));
+            }
+            const missing = result.counts.no_data || 0;
+            const errors = result.counts.error || 0;
+            feedback.className = `mt-3 alert alert-${errors || missing ? 'warning' : 'success'}`;
+            feedback.textContent = `${result.file_count} PDF(s): ${result.counts.ok || 0} chart(s) extracted, ${missing} with no source data, ${errors} needing review. `;
+            const link = document.createElement('a');
+            link.href = result.detail_url;
+            link.textContent = 'View results and download CSV';
+            link.className = 'd-block mt-2';
+            feedback.append(link);
+            form.reset();
+        } catch (error) {
+            feedback.className = 'mt-3 alert alert-danger';
+            feedback.style.whiteSpace = 'pre-line';
+            feedback.textContent = error.message;
+        } finally {
+            button.disabled = input.disabled = false;
+        }
+    });
+})();
+</script>

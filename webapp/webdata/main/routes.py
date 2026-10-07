@@ -46,15 +46,19 @@ def download_pdf(id):
     generation = SummaryBandwith.query.get_or_404(id)
     if not generation.pdf_filename:
         abort(404)
-    pdf_path = os.path.join(current_app.static_folder, Config.PDF_FOLDER_PATH, generation.pdf_filename)
+    pdf_path = os.path.join(current_app.static_folder, current_app.config['PDF_FOLDER_PATH'], generation.pdf_filename)
     if not os.path.exists(pdf_path):
         abort(404)
+    download_name = generation.pdf_original_name or generation.pdf_filename
+    if ', ' in download_name:
+        safe_name = ''.join(c for c in generation.name if c.isalnum() or c in (' ', '-', '_')).rstrip()
+        download_name = f'{safe_name or "combined-report"}.pdf'
     # Send with original name
     return send_from_directory(
-        directory=os.path.join(current_app.static_folder, Config.PDF_FOLDER_PATH),
+        directory=os.path.join(current_app.static_folder, current_app.config['PDF_FOLDER_PATH']),
         path=generation.pdf_filename,
         as_attachment=True,
-        download_name=generation.pdf_original_name or generation.pdf_filename
+        download_name=download_name
     )
 
 @main.route('/download/csv/<id>')
@@ -62,14 +66,14 @@ def download_csv(id):
     generation = SummaryBandwith.query.get_or_404(id)
     if not generation.csv_filename:
         abort(404)
-    csv_path = os.path.join(current_app.static_folder, Config.CSV_FOLDER_PATH, generation.csv_filename)
+    csv_path = os.path.join(current_app.static_folder, current_app.config['CSV_FOLDER_PATH'], generation.csv_filename)
     if not os.path.exists(csv_path):
         abort(404)
 
     safe_name = "".join(c for c in generation.name if c.isalnum() or c in (' ', '-', '_')).rstrip()
     download_name = f"{safe_name}.csv"
     return send_from_directory(
-        directory=os.path.join(current_app.static_folder, Config.CSV_FOLDER_PATH),
+        directory=os.path.join(current_app.static_folder, current_app.config['CSV_FOLDER_PATH']),
         path=generation.csv_filename,
         as_attachment=True,
         download_name=download_name
@@ -104,4 +108,3 @@ def update_summary_bandwith_name(id):
     summary.name = new_name.strip()
     db.session.commit()
     return jsonify({'success': True, 'name': summary.name})
-

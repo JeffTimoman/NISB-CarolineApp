@@ -11,3 +11,10 @@ web.db
 instance/
 migrations/
 webapp/pdf/
+
+.venv/
+.DS_Store
+tmp/
+webapp/webdata/static/pdf/
+webapp/webdata/static/csv/
+webapp/webdata/static/temp/

@@ -174,7 +174,7 @@
     {% block script %}{% endblock script %}
 
     <script>
-        $(function () {
+        document.addEventListener('DOMContentLoaded', function () {
             const greetings = [
                 { lang: "English", hello: "Hello" },
                 { lang: "Spanish", hello: "Hola" },
@@ -228,15 +228,15 @@
             let current = 0;
 
             function animateChange(newHello, newLang) {
-                const $hello = $("#helloWord");
-                const $lang = $("#langName");
-                let oldHello = $hello.text();
+                const hello = document.getElementById("helloWord");
+                const lang = document.getElementById("langName");
+                let oldHello = hello.textContent;
                 let i = oldHello.length;
 
                 // Reverse typing (deleting)
                 function deleteChar() {
                     if (i > 0) {
-                        $hello.text(oldHello.substring(0, i - 1));
+                        hello.textContent = oldHello.substring(0, i - 1);
                         i--;
                         setTimeout(deleteChar, 50);
                     } else {
@@ -248,11 +248,11 @@
                 // Typing new greeting
                 function typeChar(j) {
                     if (j <= newHello.length) {
-                        $hello.text(newHello.substring(0, j));
+                        hello.textContent = newHello.substring(0, j);
                         setTimeout(function () { typeChar(j + 1); }, 70);
                     } else {
                         // Update language name after typing
-                        $lang.text(`(${newLang})`);
+                        lang.textContent = `(${newLang})`;
                     }
                 }
 
@@ -266,8 +266,8 @@
             }
 
             // Initial setup
-            $("#helloWord").text(greetings[0].hello);
-            $("#langName").text(`(${greetings[0].lang})`);
+            document.getElementById("helloWord").textContent = greetings[0].hello;
+            document.getElementById("langName").textContent = `(${greetings[0].lang})`;
 
             setInterval(changeGreeting, 3000);
         });
