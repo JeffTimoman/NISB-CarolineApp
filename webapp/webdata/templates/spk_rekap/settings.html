@@ -1,0 +1,182 @@
+{% extends 'layout.html' %}
+{% block title %}Pengaturan SPK (App Settings){% endblock title %}
+
+{% block style %}
+<style>
+    .settings-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .settings-group-title {
+        font-size: 0.78rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #64748b;
+        border-bottom: 1px solid #f1f5f9;
+        padding-bottom: 0.45rem;
+        margin-bottom: 1rem;
+    }
+    .letter-preview {
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+        padding: 1.25rem;
+        font-family: Arial, sans-serif;
+        font-size: 0.85rem;
+        color: #0f172a;
+        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    }
+</style>
+{% endblock style %}
+
+{% block body %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+    <div>
+        <h4 class="fw-bold mb-1">Pengaturan SPK (App Settings)</h4>
+        <div class="text-muted small">Disimpan di SQLite (<code>app_settings</code>) dan otomatis dipakai setiap kali generate Word atau PDF.</div>
+    </div>
+    <div>
+        {% if next_url %}
+        <a href="{{ next_url }}" class="btn btn-outline-dark btn-sm">Kembali ke Rekap</a>
+        {% else %}
+        <a href="{{ url_for('main.index') }}" class="btn btn-outline-dark btn-sm">Kembali ke Home</a>
+        {% endif %}
+    </div>
+</div>
+
+{% set smap = {} %}
+{% for s in settings_list %}{% set _ = smap.update({s.key: s}) %}{% endfor %}
+
+<div class="row g-4 mb-5">
+    <div class="col-lg-8">
+        <form method="POST" action="{{ url_for('spk_rekap.settings_page') }}" class="settings-card">
+            <input type="hidden" name="next" value="{{ next_url }}">
+            <div class="p-4">
+                <div class="settings-group-title">Penandatangan &amp; Pembuat Surat</div>
+                <div class="row g-3 mb-4">
+                    {% for key in ['spk_signer_name', 'spk_signer_title', 'spk_created_by'] %}
+                    {% if key in smap %}{% set s = smap[key] %}
+                    <div class="col-md-{% if key == 'spk_signer_name' %}12{% else %}6{% endif %}">
+                        <label for="setting_{{ s.key }}" class="form-label fw-semibold small mb-1">{{ s.label }}</label>
+                        <input type="text" class="form-control setting-input" id="setting_{{ s.key }}" name="{{ s.key }}" value="{{ s.value }}">
+                        <div class="form-text">{{ s.description }}</div>
+                    </div>
+                    {% endif %}
+                    {% endfor %}
+                </div>
+
+                <div class="settings-group-title">Kop &amp; Tanggal Surat</div>
+                <div class="row g-3 mb-4">
+                    {% for key in ['spk_city', 'spk_letter_prefix'] %}
+                    {% if key in smap %}{% set s = smap[key] %}
+                    <div class="col-md-6">
+                        <label for="setting_{{ s.key }}" class="form-label fw-semibold small mb-1">{{ s.label }}</label>
+                        <input type="text" class="form-control setting-input" id="setting_{{ s.key }}" name="{{ s.key }}" value="{{ s.value }}">
+                        <div class="form-text">{{ s.description }}</div>
+                    </div>
+                    {% endif %}
+                    {% endfor %}
+                </div>
+
+                <div class="settings-group-title">Detail Layanan &amp; PIC Lokasi</div>
+                <div class="row g-3 mb-4">
+                    {% if 'spk_pic_lokasi' in smap %}{% set s = smap['spk_pic_lokasi'] %}
+                    <div class="col-12">
+                        <label for="setting_{{ s.key }}" class="form-label fw-semibold small mb-1">{{ s.label }}</label>
+                        <textarea class="form-control setting-input" id="setting_{{ s.key }}" name="{{ s.key }}" rows="3">{{ s.value }}</textarea>
+                        <div class="form-text">{{ s.description }}</div>
+                    </div>
+                    {% endif %}
+                    {% for key in ['spk_bandwidth', 'spk_kuota', 'spk_jenis_relokasi'] %}
+                    {% if key in smap %}{% set s = smap[key] %}
+                    <div class="col-md-4">
+                        <label for="setting_{{ s.key }}" class="form-label fw-semibold small mb-1">{{ s.label }}</label>
+                        <input type="text" class="form-control setting-input" id="setting_{{ s.key }}" name="{{ s.key }}" value="{{ s.value }}">
+                    </div>
+                    {% endif %}
+                    {% endfor %}
+                </div>
+
+                <div class="settings-group-title">Data Vendor (Kepada Yth)</div>
+                <div class="row g-3">
+                    {% for key in ['spk_telkomsel_company', 'spk_telkomsel_up', 'spk_indosat_company', 'spk_indosat_up'] %}
+                    {% if key in smap %}{% set s = smap[key] %}
+                    <div class="col-md-6">
+                        <label for="setting_{{ s.key }}" class="form-label fw-semibold small mb-1">{{ s.label }}</label>
+                        <input type="text" class="form-control setting-input" id="setting_{{ s.key }}" name="{{ s.key }}" value="{{ s.value }}">
+                    </div>
+                    {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="bg-light border-top px-4 py-3 d-flex justify-content-end gap-2">
+                <button type="submit" class="btn btn-primary px-4">Simpan Pengaturan</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="sticky-top" style="top: 20px;">
+            <div class="small fw-bold text-uppercase text-muted mb-2">Live Preview Surat SPK</div>
+            <div class="letter-preview">
+                <div class="mb-3">
+                    <img src="{{ url_for('static', filename='img/bca.png') }}" alt="BCA" style="height: 26px;">
+                </div>
+                <div class="d-flex justify-content-between border-bottom pb-2 mb-3">
+                    <span id="prevNo">No: {{ settings_dict.spk_letter_prefix }}{{ current_year }}</span>
+                    <span id="prevDate">{{ settings_dict.spk_city }}, {{ current_month }} {{ current_year }}</span>
+                </div>
+                <div class="text-muted small mb-3">
+                    Kepada Yth,<br>
+                    <span id="prevCompany">{{ settings_dict.spk_indosat_company }}</span><br>
+                    <span id="prevUp">{{ settings_dict.spk_indosat_up }}</span><br>
+                    Di Tempat
+                </div>
+                <div class="border rounded p-2 bg-light small text-muted mb-3 text-center">
+                    <em>... Detail &amp; Tabel SPK ...</em>
+                </div>
+                <div class="mt-3">
+                    <div>Hormat Kami,</div>
+                    <div style="height: 44px;"></div>
+                    <div id="prevSignerName" class="fw-bold text-decoration-underline">{{ settings_dict.spk_signer_name }}</div>
+                    <div id="prevSignerTitle" class="fw-bold">{{ settings_dict.spk_signer_title }}</div>
+                    <div id="prevCreatedBy" class="fw-bold mt-2" style="font-size: 0.78rem;">{{ settings_dict.spk_created_by }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock body %}
+
+{% block script %}
+<script>
+(() => {
+    const currentMonth = {{ current_month|tojson }};
+    const currentYear = {{ current_year|tojson }};
+    const getVal = (id) => (document.getElementById(id)?.value || '').trim();
+
+    function updatePreview() {
+        let prefix = getVal('setting_spk_letter_prefix') || '/IIO/';
+        if (!prefix.startsWith('/')) prefix = '/' + prefix;
+        if (!prefix.endsWith('/')) prefix = prefix + '/';
+        const city = getVal('setting_spk_city') || 'Jakarta';
+
+        document.getElementById('prevNo').textContent = `No: ${prefix}${currentYear}`;
+        document.getElementById('prevDate').textContent = `${city}, ${currentMonth} ${currentYear}`;
+        document.getElementById('prevSignerName').textContent = getVal('setting_spk_signer_name');
+        document.getElementById('prevSignerTitle').textContent = getVal('setting_spk_signer_title');
+        document.getElementById('prevCreatedBy').textContent = getVal('setting_spk_created_by');
+        document.getElementById('prevCompany').textContent = getVal('setting_spk_indosat_company');
+        document.getElementById('prevUp').textContent = getVal('setting_spk_indosat_up');
+    }
+
+    document.querySelectorAll('.setting-input').forEach(el => {
+        el.addEventListener('input', updatePreview);
+    });
+})();
+</script>
+{% endblock script %}

@@ -1,0 +1,274 @@
+<style>
+    .spk-hist-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        overflow: hidden;
+        margin-bottom: 0.75rem;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+    .spk-hist-header {
+        padding: 0.8rem 1rem;
+        background: #ffffff;
+        cursor: pointer;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.6rem;
+        user-select: none;
+        transition: background-color 0.15s ease;
+    }
+    .spk-hist-header:hover {
+        background: #f8fafc;
+    }
+    .spk-hist-card.is-open > .spk-hist-header {
+        background: #f8fafc;
+        border-bottom: 1px solid #e2e8f0;
+    }
+    .spk-hist-chevron {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+        border-radius: 6px;
+        background: #f1f5f9;
+        color: #475569;
+        font-size: 0.75rem;
+        transition: transform 0.2s ease;
+        flex-shrink: 0;
+    }
+    .spk-hist-card.is-open > .spk-hist-header .spk-hist-chevron {
+        transform: rotate(90deg);
+        background: #e0f2fe;
+        color: #0369a1;
+    }
+    .spk-hist-body {
+        display: none;
+        padding: 1rem;
+        background: #ffffff;
+    }
+    .spk-hist-card.is-open > .spk-hist-body {
+        display: block;
+    }
+    .spk-hist-pill {
+        display: inline-flex;
+        align-items: center;
+        font-size: 0.74rem;
+        font-weight: 600;
+        padding: 0.2rem 0.55rem;
+        border-radius: 999px;
+    }
+    .spk-hist-pill-inst { background: #dcfce7; color: #166534; }
+    .spk-hist-pill-relok { background: #fef3c7; color: #92400e; }
+    .spk-hist-pill-dism { background: #ffe4e6; color: #9f1239; }
+    .spk-hist-pill-muted { background: #f1f5f9; color: #475569; }
+    .spk-hist-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        font-size: 0.84rem;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+    .spk-hist-table th {
+        background: #f8fafc;
+        color: #475569;
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        padding: 0.55rem 0.75rem;
+        border-bottom: 1px solid #e2e8f0;
+    }
+    .spk-hist-table td {
+        padding: 0.55rem 0.75rem;
+        border-bottom: 1px solid #f1f5f9;
+        vertical-align: middle;
+    }
+    .spk-hist-table tr:last-child td {
+        border-bottom: none;
+    }
+</style>
+
+<div id="spkRekapHistoryContainer">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+        <div class="text-muted small" id="spkHistSummary">Memuat riwayat Rekap SPK Bulanan...</div>
+        <div class="btn-group btn-group-sm">
+            <button type="button" class="btn btn-outline-secondary" id="spkHistExpandAll">Expand All</button>
+            <button type="button" class="btn btn-outline-secondary" id="spkHistCollapseAll">Collapse All</button>
+        </div>
+    </div>
+
+    <div id="spkRekapHistoryList"></div>
+
+    <nav class="mt-3">
+        <ul class="pagination pagination-sm justify-content-center mb-0" id="spkRekapPagination"></ul>
+    </nav>
+</div>
+
+<script>
+(() => {
+    let spkHistCurrentPage = 1;
+
+    function escHtml(str) {
+        const div = document.createElement('div');
+        div.textContent = str == null ? '' : String(str);
+        return div.innerHTML;
+    }
+
+    function pillClass(cat) {
+        if (cat === 'Instalasi') return 'spk-hist-pill-inst';
+        if (cat === 'Relokasi') return 'spk-hist-pill-relok';
+        return 'spk-hist-pill-dism';
+    }
+
+    async function loadSpkHistory(page = 1) {
+        spkHistCurrentPage = page;
+        const listEl = document.getElementById('spkRekapHistoryList');
+        const pagEl = document.getElementById('spkRekapPagination');
+        const summaryEl = document.getElementById('spkHistSummary');
+        const countBadge = document.getElementById('spkHistoryCountBadge');
+
+        try {
+            const resp = await fetch(`{{ url_for('spk_rekap.api_batches') }}?page=${page}&per_page=8`);
+            const data = await resp.json();
+
+            if (countBadge) countBadge.textContent = data.total || 0;
+            if (!data.items || !data.items.length) {
+                summaryEl.textContent = 'Belum ada riwayat Rekap SPK Bulanan.';
+                listEl.innerHTML = '<div class="text-center text-muted py-4 border rounded-3 bg-light">Belum ada data Rekap SPK Bulanan. Upload file Excel memo di halaman Home untuk memulai.</div>';
+                pagEl.innerHTML = '';
+                return;
+            }
+
+            summaryEl.textContent = `Menampilkan ${data.items.length} dari ${data.total} riwayat rekap SPK.`;
+            listEl.innerHTML = '';
+
+            data.items.forEach((item, idx) => {
+                const card = document.createElement('div');
+                card.className = `spk-hist-card ${idx === 0 ? 'is-open' : ''}`;
+
+                const groupRows = (item.groups || []).map(g => `
+                    <tr>
+                        <td><span class="spk-hist-pill ${pillClass(g.category)}">${escHtml(g.category)}</span></td>
+                        <td class="fw-semibold">${escHtml(g.vendor)}</td>
+                        <td>${g.count} lokasi</td>
+                        <td class="text-end">
+                            <a href="${g.docx_url}" class="btn btn-outline-primary btn-sm py-0 px-2 me-1">Word</a>
+                            <a href="${g.pdf_url}" class="btn btn-outline-danger btn-sm py-0 px-2">PDF</a>
+                        </td>
+                    </tr>
+                `).join('');
+
+                const filesBadges = (item.files || []).map(fn =>
+                    `<span class="spk-hist-pill spk-hist-pill-muted me-1 mb-1">${escHtml(fn)}</span>`
+                ).join('');
+
+                card.innerHTML = `
+                    <div class="spk-hist-header">
+                        <div class="d-flex align-items-center flex-wrap gap-2">
+                            <span class="spk-hist-chevron">&#9656;</span>
+                            <span class="fw-bold text-dark spk-hist-name">${escHtml(item.name)}</span>
+                            <span class="spk-hist-pill spk-hist-pill-muted">${escHtml(item.report_period)}</span>
+                            <span class="small text-muted">${item.file_count} Excel &bull; ${item.item_count} lokasi &bull; ${item.group_count} SPK</span>
+                        </div>
+                        <div class="d-flex flex-wrap align-items-center gap-1" data-no-toggle>
+                            <span class="small text-muted me-2 d-none d-md-inline">${escHtml(item.created_at)}</span>
+                            <a href="${item.detail_url}" class="btn btn-sm btn-primary py-1 px-2">Buka Detail</a>
+                            <a href="${item.docx_zip_url}" class="btn btn-sm btn-outline-primary py-1 px-2" title="Download Semua Word (.zip)">Word .zip</a>
+                            <a href="${item.pdf_zip_url}" class="btn btn-sm btn-outline-danger py-1 px-2" title="Download Semua PDF (.zip)">PDF .zip</a>
+                            <button type="button" class="btn btn-sm btn-outline-secondary py-1 px-2 btn-spk-rename" title="Ubah Nama">Rename</button>
+                            <button type="button" class="btn btn-sm btn-outline-danger py-1 px-2 btn-spk-delete" title="Hapus">Hapus</button>
+                        </div>
+                    </div>
+                    <div class="spk-hist-body">
+                        <div class="small text-muted mb-2">
+                            <strong>Tanggal Surat:</strong> ${escHtml(item.letter_month)} ${escHtml(item.letter_year)}
+                            &nbsp;&bull;&nbsp;
+                            <strong>Periode Laporan:</strong> ${escHtml(item.report_period)}
+                        </div>
+                        ${groupRows ? `
+                        <div class="table-responsive mb-3">
+                            <table class="spk-hist-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 120px;">Kategori</th>
+                                        <th>Vendor</th>
+                                        <th style="width: 120px;">Jumlah</th>
+                                        <th class="text-end" style="width: 150px;">Download</th>
+                                    </tr>
+                                </thead>
+                                <tbody>${groupRows}</tbody>
+                            </table>
+                        </div>` : ''}
+                        <div class="small">
+                            <div class="text-muted fw-semibold mb-1">File Excel Sumber (${item.file_count}):</div>
+                            <div>${filesBadges || '<span class="text-muted">-</span>'}</div>
+                        </div>
+                    </div>
+                `;
+
+                // Expand/collapse on header click
+                card.querySelector('.spk-hist-header').addEventListener('click', (e) => {
+                    if (e.target.closest('[data-no-toggle]')) return;
+                    card.classList.toggle('is-open');
+                });
+
+                // Rename button
+                card.querySelector('.btn-spk-rename').addEventListener('click', async () => {
+                    const updated = prompt('Masukkan nama baru untuk Rekap SPK:', item.name);
+                    if (!updated || !updated.trim()) return;
+                    const r = await fetch(`/spk_rekap/api/batches/${encodeURIComponent(item.id)}/name`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ name: updated.trim() })
+                    });
+                    if (r.ok) loadSpkHistory(spkHistCurrentPage);
+                });
+
+                // Delete button
+                card.querySelector('.btn-spk-delete').addEventListener('click', async () => {
+                    if (!confirm(`Hapus riwayat "${item.name}"?`)) return;
+                    const r = await fetch(item.delete_url, {
+                        method: 'POST',
+                        headers: { 'X-Requested-With': 'XMLHttpRequest' }
+                    });
+                    if (r.ok) loadSpkHistory(spkHistCurrentPage);
+                });
+
+                listEl.appendChild(card);
+            });
+
+            // Pagination
+            pagEl.innerHTML = '';
+            if (data.pages > 1) {
+                for (let p = 1; p <= data.pages; p++) {
+                    const li = document.createElement('li');
+                    li.className = `page-item ${p === data.page ? 'active' : ''}`;
+                    li.innerHTML = `<a class="page-link" href="#">${p}</a>`;
+                    li.querySelector('a').addEventListener('click', (e) => {
+                        e.preventDefault();
+                        loadSpkHistory(p);
+                    });
+                    pagEl.appendChild(li);
+                }
+            }
+        } catch (err) {
+            summaryEl.textContent = 'Gagal memuat riwayat.';
+            listEl.innerHTML = '<div class="alert alert-danger">Gagal memuat riwayat Rekap SPK Bulanan.</div>';
+        }
+    }
+
+    document.getElementById('spkHistExpandAll')?.addEventListener('click', () => {
+        document.querySelectorAll('#spkRekapHistoryList .spk-hist-card').forEach(c => c.classList.add('is-open'));
+    });
+    document.getElementById('spkHistCollapseAll')?.addEventListener('click', () => {
+        document.querySelectorAll('#spkRekapHistoryList .spk-hist-card').forEach(c => c.classList.remove('is-open'));
+    });
+
+    document.addEventListener('DOMContentLoaded', () => loadSpkHistory(1));
+})();
+</script>

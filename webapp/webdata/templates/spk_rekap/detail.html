@@ -1,0 +1,597 @@
+{% extends 'layout.html' %}
+{% block title %}Rekap SPK Bulanan - {{ batch.report_period }}{% endblock title %}
+
+{% block style %}
+<style>
+    .spk-page {
+        color: #1e293b;
+        padding-bottom: 3rem;
+    }
+    .spk-header-card {
+        background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+        border: 1px solid #dbeafe;
+        border-radius: 14px;
+        padding: 1.25rem 1.5rem;
+    }
+    .spk-kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+        gap: 0.75rem;
+    }
+    .spk-kpi {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 0.9rem 1rem;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+    .spk-kpi-label {
+        font-size: 0.76rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #64748b;
+        font-weight: 600;
+    }
+    .spk-kpi-value {
+        font-size: 1.45rem;
+        font-weight: 700;
+        color: #0f172a;
+        line-height: 1.25;
+        margin-top: 0.2rem;
+    }
+    .spk-kpi-sub {
+        font-size: 0.78rem;
+        color: #64748b;
+        margin-top: 0.15rem;
+    }
+    .spk-section-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+        transition: box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .spk-section-card:hover {
+        border-color: #cbd5e1;
+        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+    .spk-collapsible-header {
+        background: #ffffff;
+        padding: 0.95rem 1.2rem;
+        cursor: pointer;
+        user-select: none;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        transition: background-color 0.15s ease;
+    }
+    .spk-collapsible-header:hover {
+        background: #f8fafc;
+    }
+    .spk-section-card.is-open > .spk-collapsible-header {
+        border-bottom: 1px solid #e2e8f0;
+        background: #f8fafc;
+    }
+    .spk-chevron {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 26px;
+        height: 26px;
+        border-radius: 7px;
+        background: #f1f5f9;
+        color: #475569;
+        font-size: 0.8rem;
+        transition: transform 0.2s ease, background-color 0.15s ease;
+        flex-shrink: 0;
+    }
+    .spk-section-card.is-open > .spk-collapsible-header .spk-chevron {
+        transform: rotate(90deg);
+        background: #e0f2fe;
+        color: #0369a1;
+    }
+    .spk-collapsible-body {
+        display: none;
+    }
+    .spk-section-card.is-open > .spk-collapsible-body {
+        display: block;
+    }
+
+    /* Soft category pills */
+    .spk-pill {
+        display: inline-flex;
+        align-items: center;
+        font-size: 0.74rem;
+        font-weight: 600;
+        padding: 0.25rem 0.65rem;
+        border-radius: 999px;
+        letter-spacing: 0.02em;
+    }
+    .spk-pill-instalasi { background: #dcfce7; color: #166534; }
+    .spk-pill-relokasi  { background: #fef3c7; color: #92400e; }
+    .spk-pill-dismantle { background: #ffe4e6; color: #9f1239; }
+    .spk-pill-neutral   { background: #f1f5f9; color: #475569; }
+    .spk-pill-info      { background: #e0f2fe; color: #075985; }
+
+    /* Toolbar */
+    .spk-toolbar {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 0.75rem 1rem;
+    }
+    .spk-filter-btn {
+        border-radius: 999px;
+        font-size: 0.82rem;
+        font-weight: 500;
+        padding: 0.3rem 0.8rem;
+        border: 1px solid #cbd5e1;
+        background: #ffffff;
+        color: #475569;
+        transition: all 0.15s ease;
+    }
+    .spk-filter-btn:hover {
+        background: #f1f5f9;
+        color: #0f172a;
+    }
+    .spk-filter-btn.active {
+        background: #0f172a;
+        border-color: #0f172a;
+        color: #ffffff;
+    }
+
+    /* Clean modern data table */
+    .spk-table-wrap {
+        max-height: 440px;
+        overflow-y: auto;
+        overflow-x: auto;
+    }
+    .spk-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        margin: 0;
+        font-size: 0.875rem;
+    }
+    .spk-table thead th {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        background: #f8fafc;
+        color: #475569;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        padding: 0.7rem 0.9rem;
+        border-bottom: 1px solid #e2e8f0;
+        white-space: nowrap;
+    }
+    .spk-table tbody td {
+        padding: 0.72rem 0.9rem;
+        border-bottom: 1px solid #f1f5f9;
+        vertical-align: top;
+        color: #334155;
+        line-height: 1.45;
+    }
+    .spk-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+    .spk-table tbody tr:hover td {
+        background: #f8fafc;
+    }
+    .spk-row-num {
+        color: #94a3b8;
+        font-weight: 600;
+        font-size: 0.8rem;
+        text-align: center;
+    }
+    .spk-loc-name {
+        font-weight: 600;
+        color: #0f172a;
+    }
+    .spk-addr-text {
+        color: #475569;
+        font-size: 0.84rem;
+    }
+    .spk-date-chip {
+        display: inline-block;
+        background: #f1f5f9;
+        color: #334155;
+        font-size: 0.78rem;
+        font-weight: 500;
+        padding: 0.2rem 0.55rem;
+        border-radius: 6px;
+        white-space: nowrap;
+    }
+    .spk-wsid-chip {
+        display: inline-block;
+        background: #eff6ff;
+        color: #1d4ed8;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.78rem;
+        font-weight: 600;
+        padding: 0.18rem 0.5rem;
+        border-radius: 6px;
+        white-space: nowrap;
+    }
+    .spk-relok-box {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 0.45rem 0.65rem;
+    }
+    .spk-relok-box.is-new {
+        background: #f0fdf4;
+        border-color: #bbf7d0;
+    }
+    .spk-action-btn {
+        font-size: 0.8rem;
+        font-weight: 600;
+        padding: 0.34rem 0.75rem;
+        border-radius: 8px;
+    }
+</style>
+{% endblock style %}
+
+{% block body %}
+<div class="spk-page">
+    <!-- Top Header -->
+    <div class="spk-header-card mb-3">
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+            <div>
+                <div class="d-flex align-items-center gap-2 mb-1">
+                    <span class="spk-pill spk-pill-info">Rekap SPK Bulanan</span>
+                    <span class="spk-pill spk-pill-neutral">Periode {{ batch.report_period }}</span>
+                </div>
+                <h4 class="fw-bold mb-1 text-dark">{{ batch.name }}</h4>
+                <div class="text-muted small">
+                    No: <strong>{{ settings.spk_letter_prefix }}{{ batch.letter_year }}</strong>
+                    &nbsp;&bull;&nbsp;
+                    {{ settings.spk_city }}, {{ batch.letter_month }} {{ batch.letter_year }}
+                    &nbsp;&bull;&nbsp;
+                    TTD: {{ settings.spk_signer_name }} ({{ settings.spk_signer_title }})
+                </div>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+                {% if groups %}
+                <a href="{{ url_for('spk_rekap.download_spk', batch_id=batch.id, fmt='docx') }}" class="btn btn-primary btn-sm spk-action-btn">
+                    Download Semua Word (.zip)
+                </a>
+                <a href="{{ url_for('spk_rekap.download_spk', batch_id=batch.id, fmt='pdf') }}" class="btn btn-danger btn-sm spk-action-btn">
+                    Download Semua PDF (.zip)
+                </a>
+                {% endif %}
+                <a href="{{ url_for('spk_rekap.settings_page', next=request.path) }}" class="btn btn-outline-secondary btn-sm spk-action-btn bg-white">
+                    Pengaturan SPK
+                </a>
+                <a href="{{ url_for('main.history') }}" class="btn btn-outline-secondary btn-sm spk-action-btn bg-white">
+                    History
+                </a>
+                <a href="{{ url_for('main.index') }}" class="btn btn-outline-dark btn-sm spk-action-btn bg-white">
+                    Home
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Summary KPI Strip -->
+    {% set ns = namespace(inst=0, relok=0, dism=0) %}
+    {% for g in groups %}
+        {% if g.category == 'Instalasi' %}{% set ns.inst = ns.inst + g.count %}{% endif %}
+        {% if g.category == 'Relokasi' %}{% set ns.relok = ns.relok + g.count %}{% endif %}
+        {% if g.category == 'Dismantle' %}{% set ns.dism = ns.dism + g.count %}{% endif %}
+    {% endfor %}
+    <div class="spk-kpi-grid mb-3">
+        <div class="spk-kpi">
+            <div class="spk-kpi-label">Dokumen SPK</div>
+            <div class="spk-kpi-value">{{ groups|length }}</div>
+            <div class="spk-kpi-sub">Siap export Word &amp; PDF</div>
+        </div>
+        <div class="spk-kpi">
+            <div class="spk-kpi-label">Total Lokasi GBR</div>
+            <div class="spk-kpi-value">{{ total_items }}</div>
+            <div class="spk-kpi-sub">Dari {{ source_files|length }} file Excel memo</div>
+        </div>
+        <div class="spk-kpi">
+            <div class="spk-kpi-label">Instalasi / Relokasi</div>
+            <div class="spk-kpi-value">{{ ns.inst }} <span class="text-muted fs-6 fw-normal">/ {{ ns.relok }}</span></div>
+            <div class="spk-kpi-sub">Lokasi GBR baru &amp; pindah</div>
+        </div>
+        <div class="spk-kpi">
+            <div class="spk-kpi-label">Dismantle</div>
+            <div class="spk-kpi-value">{{ ns.dism }}</div>
+            <div class="spk-kpi-sub">Pencabutan link GBR</div>
+        </div>
+    </div>
+
+    <!-- Collapsible Metadata Editor -->
+    <div class="spk-section-card mb-3" data-collapsible-card>
+        <div class="spk-collapsible-header" data-toggle-card>
+            <div class="d-flex align-items-center gap-2">
+                <span class="spk-chevron">&#9656;</span>
+                <strong>Informasi Surat &amp; Periode Laporan</strong>
+                <span class="text-muted small d-none d-md-inline">(Klik untuk ubah nama rekap, periode perihal, atau bulan/tahun surat)</span>
+            </div>
+            <span class="spk-pill spk-pill-neutral">
+                {{ settings.spk_city }}, {{ batch.letter_month }} {{ batch.letter_year }}
+            </span>
+        </div>
+        <div class="spk-collapsible-body p-3">
+            <form method="POST" action="{{ url_for('spk_rekap.update_metadata', batch_id=batch.id) }}" class="row g-3 align-items-end">
+                <div class="col-md-4">
+                    <label class="form-label small fw-semibold mb-1">Nama Rekap</label>
+                    <input type="text" name="name" class="form-control form-control-sm" value="{{ batch.name }}" required>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small fw-semibold mb-1">Periode Laporan (Perihal)</label>
+                    <input type="text" name="report_period" class="form-control form-control-sm" value="{{ batch.report_period }}" placeholder="Contoh: Oktober 2026" required>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label small fw-semibold mb-1">Bulan Surat</label>
+                    <select name="letter_month" class="form-select form-select-sm">
+                        {% for m in months %}
+                        <option value="{{ m }}" {% if m == batch.letter_month %}selected{% endif %}>{{ m }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-1">
+                    <label class="form-label small fw-semibold mb-1">Tahun</label>
+                    <input type="number" name="letter_year" class="form-control form-control-sm" value="{{ batch.letter_year }}" min="2020" max="2099" required>
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-sm btn-primary w-100">Simpan</button>
+                </div>
+            </form>
+            <hr class="my-3">
+            <div class="d-flex flex-wrap justify-content-between align-items-center small text-muted gap-2">
+                <div>
+                    <strong>Penandatangan:</strong> {{ settings.spk_signer_name }} ({{ settings.spk_signer_title }})
+                    &nbsp;&bull;&nbsp;
+                    <strong>Pembuat:</strong> {{ settings.spk_created_by }}
+                    &nbsp;&bull;&nbsp;
+                    <strong>Kota:</strong> {{ settings.spk_city }}
+                </div>
+                <a href="{{ url_for('spk_rekap.settings_page', next=request.path) }}" class="text-decoration-none fw-semibold">
+                    Ubah di Pengaturan SPK &rarr;
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Toolbar (Search, Category Filter, Expand/Collapse All) -->
+    {% if not groups %}
+    <div class="alert alert-warning rounded-3">
+        Tidak ditemukan data layanan <strong>GBR</strong> (Instalasi, Relokasi, atau Pencabutan/Dismantle) pada file Excel yang diupload.
+    </div>
+    {% else %}
+    <div class="spk-toolbar mb-3">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+            <div class="d-flex flex-wrap align-items-center gap-2">
+                <button type="button" class="spk-filter-btn active" data-cat-filter="ALL">Semua ({{ groups|length }})</button>
+                <button type="button" class="spk-filter-btn" data-cat-filter="Instalasi">Instalasi</button>
+                <button type="button" class="spk-filter-btn" data-cat-filter="Relokasi">Relokasi</button>
+                <button type="button" class="spk-filter-btn" data-cat-filter="Dismantle">Dismantle</button>
+            </div>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+                <input type="search" id="spkSearchInput" class="form-control form-control-sm" placeholder="Cari lokasi, alamat, WSID..." style="width: 230px;">
+                <div class="btn-group btn-group-sm" role="group">
+                    <button type="button" class="btn btn-outline-secondary bg-white" id="btnExpandAll">Expand All</button>
+                    <button type="button" class="btn btn-outline-secondary bg-white" id="btnCollapseAll">Collapse All</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SPK Group Cards (Default collapsed for clean overview; click header to expand) -->
+    <div class="d-flex flex-column gap-3 mb-4" id="spkGroupsContainer">
+        {% for g in groups %}
+        <div class="spk-section-card spk-group-card" data-collapsible-card data-category="{{ g.category }}">
+            <div class="spk-collapsible-header" data-toggle-card>
+                <div class="d-flex align-items-center flex-wrap gap-2">
+                    <span class="spk-chevron">&#9656;</span>
+                    <span class="spk-pill {% if g.category == 'Instalasi' %}spk-pill-instalasi{% elif g.category == 'Relokasi' %}spk-pill-relokasi{% else %}spk-pill-dismantle{% endif %}">
+                        {{ g.category }}
+                    </span>
+                    <span class="fw-bold text-dark">SPK {{ g.category }} Layanan GBR {{ g.vendor }}</span>
+                    <span class="spk-pill spk-pill-neutral" data-group-count>{{ g.count }} lokasi</span>
+                    <span class="small text-muted d-none d-sm-inline">
+                        {% if g.count == 1 %}1 Halaman{% else %}Dengan Lampiran{% endif %}
+                    </span>
+                </div>
+                <div class="d-flex flex-wrap gap-2" data-no-toggle>
+                    <a href="{{ url_for('spk_rekap.download_spk', batch_id=batch.id, fmt='docx', category=g.category, vendor=g.vendor) }}" class="btn btn-primary btn-sm spk-action-btn">
+                        Word (.docx)
+                    </a>
+                    <a href="{{ url_for('spk_rekap.download_spk', batch_id=batch.id, fmt='pdf', category=g.category, vendor=g.vendor) }}" class="btn btn-danger btn-sm spk-action-btn">
+                        PDF (.pdf)
+                    </a>
+                </div>
+            </div>
+            <div class="spk-collapsible-body">
+                <div class="spk-table-wrap">
+                    <table class="spk-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 52px; text-align: center;">No</th>
+                                {% if g.category == 'Relokasi' %}
+                                <th style="width: 34%;">Lokasi &amp; Alamat Lama</th>
+                                <th style="width: 36%;">Lokasi &amp; Alamat Baru</th>
+                                {% else %}
+                                <th style="width: 24%;">Lokasi</th>
+                                <th style="width: 46%;">Alamat</th>
+                                {% endif %}
+                                <th style="width: 140px;">Tanggal Memo</th>
+                                <th style="width: 110px;">WSID</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in g['items'] %}
+                            <tr class="spk-data-row">
+                                <td class="spk-row-num">{{ loop.index }}</td>
+                                {% if g.category == 'Relokasi' %}
+                                <td>
+                                    <div class="spk-relok-box">
+                                        <div class="spk-loc-name">{{ item.lokasi }}</div>
+                                        <div class="spk-addr-text mt-1">{{ item.alamat_lama or item.alamat }}</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="spk-relok-box is-new">
+                                        <div class="spk-loc-name">{{ item.lokasi_baru }}</div>
+                                        <div class="spk-addr-text mt-1">{{ item.alamat_baru }}</div>
+                                    </div>
+                                </td>
+                                {% else %}
+                                <td class="spk-loc-name">{{ item.lokasi }}</td>
+                                <td class="spk-addr-text">{{ item.alamat }}</td>
+                                {% endif %}
+                                <td><span class="spk-date-chip">{{ item.tanggal_memo }}</span></td>
+                                <td>
+                                    {% if item.wsid %}
+                                    <span class="spk-wsid-chip">{{ item.wsid }}</span>
+                                    {% else %}
+                                    <span class="text-muted">-</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Collapsible Uploaded Source Files -->
+    <div class="spk-section-card" data-collapsible-card>
+        <div class="spk-collapsible-header" data-toggle-card>
+            <div class="d-flex align-items-center gap-2">
+                <span class="spk-chevron">&#9656;</span>
+                <strong>Daftar File Excel yang Dibaca</strong>
+                <span class="spk-pill spk-pill-neutral">{{ source_files|length }} file</span>
+            </div>
+            <span class="small text-muted">Klik untuk lihat detail sheet &amp; memo</span>
+        </div>
+        <div class="spk-collapsible-body">
+            <div class="spk-table-wrap">
+                <table class="spk-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 52px; text-align: center;">No</th>
+                            <th>Nama File</th>
+                            <th>Sheet Data</th>
+                            <th>Tanggal Memo</th>
+                            <th>No. Memo</th>
+                            <th class="text-end">Data GBR</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for f in source_files %}
+                        <tr>
+                            <td class="spk-row-num">{{ loop.index }}</td>
+                            <td class="spk-loc-name">{{ f.filename }}</td>
+                            <td><span class="spk-date-chip">{{ f.sheet_name }}</span></td>
+                            <td>{{ f.memo_date }}</td>
+                            <td class="spk-addr-text">{{ f.memo_no or '-' }}</td>
+                            <td class="text-end"><span class="spk-pill spk-pill-info">{{ f.gbr_count }}</span></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock body %}
+
+{% block script %}
+<script>
+(() => {
+    // 1. Clean vanilla JS expand/collapse on all collapsible cards
+    document.querySelectorAll('[data-toggle-card]').forEach(header => {
+        header.addEventListener('click', (e) => {
+            if (e.target.closest('[data-no-toggle]')) return;
+            const card = header.closest('[data-collapsible-card]');
+            if (card) card.classList.toggle('is-open');
+        });
+    });
+
+    const groupCards = Array.from(document.querySelectorAll('.spk-group-card'));
+
+    // 2. Expand All / Collapse All buttons
+    const btnExpandAll = document.getElementById('btnExpandAll');
+    const btnCollapseAll = document.getElementById('btnCollapseAll');
+    if (btnExpandAll) {
+        btnExpandAll.addEventListener('click', () => {
+            groupCards.forEach(c => {
+                if (c.style.display !== 'none') c.classList.add('is-open');
+            });
+        });
+    }
+    if (btnCollapseAll) {
+        btnCollapseAll.addEventListener('click', () => {
+            groupCards.forEach(c => c.classList.remove('is-open'));
+        });
+    }
+
+    // 3. Category filter pills + live search across all SPK tables
+    let activeCategory = 'ALL';
+    const searchInput = document.getElementById('spkSearchInput');
+    const filterBtns = document.querySelectorAll('[data-cat-filter]');
+
+    function applyFilters() {
+        const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        groupCards.forEach(card => {
+            const cat = card.dataset.category;
+            const catMatch = (activeCategory === 'ALL' || cat === activeCategory);
+            if (!catMatch) {
+                card.style.display = 'none';
+                return;
+            }
+            const rows = Array.from(card.querySelectorAll('.spk-data-row'));
+            let visibleCount = 0;
+            rows.forEach(row => {
+                const match = !query || row.textContent.toLowerCase().includes(query);
+                row.style.display = match ? '' : 'none';
+                if (match) visibleCount++;
+            });
+
+            const countBadge = card.querySelector('[data-group-count]');
+            if (countBadge) {
+                countBadge.textContent = query
+                    ? `${visibleCount} / ${rows.length} lokasi`
+                    : `${rows.length} lokasi`;
+            }
+
+            if (query && visibleCount === 0) {
+                card.style.display = 'none';
+            } else {
+                card.style.display = '';
+                if (query && visibleCount > 0) {
+                    card.classList.add('is-open');
+                }
+            }
+        });
+    }
+
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            activeCategory = btn.dataset.catFilter;
+            applyFilters();
+        });
+    });
+
+    if (searchInput) {
+        searchInput.addEventListener('input', applyFilters);
+    }
+})();
+</script>
+{% endblock script %}

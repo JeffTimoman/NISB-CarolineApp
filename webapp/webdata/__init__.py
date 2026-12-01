@@ -26,6 +26,14 @@ def create_app(config=None):
     app.register_blueprint(summary_bandwith, url_prefix="/summary_bandwith")
     # IP allocation service
     app.register_blueprint(ip_allocation_bp, url_prefix="/ip_allocation")
+    # Rekap SPK Bulanan service & App Settings
+    from webdata.spk_rekap.routes import spk_rekap as spk_rekap_bp
+    app.register_blueprint(spk_rekap_bp, url_prefix="/spk_rekap")
+
+    with app.app_context():
+        from webdata.models import ensure_default_settings
+        db.create_all()
+        ensure_default_settings()
 
     @app.context_processor
     def inject_request():
@@ -34,6 +42,14 @@ def create_app(config=None):
     
     @app.context_processor
     def inject_confi_name():
-        return dict(user_confi_name=app.config['USER'])
+        from datetime import datetime
+        from webdata.utils.spk_rekap_parser import INDONESIAN_MONTHS
+        now = datetime.now()
+        return dict(
+            user_confi_name=app.config['USER'],
+            spk_months=INDONESIAN_MONTHS,
+            spk_current_month=INDONESIAN_MONTHS[now.month - 1],
+            spk_current_year=now.year,
+        )
     app.config['MAX_CONTENT_LENGTH'] = 50 * 1024 * 1024  # 50MB
     return app

@@ -1,0 +1,75 @@
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <span>Rekap SPK Bulanan</span>
+        <a href="{{ url_for('spk_rekap.settings_page') }}" class="btn btn-sm btn-outline-secondary">Pengaturan SPK</a>
+    </div>
+    <div class="card-body">
+        <form id="spkRekapForm">
+            <div class="mb-3">
+                <label for="spkExcelFiles" class="form-label">Upload Excel Memo (.xlsx)</label>
+                <input class="form-control" type="file" id="spkExcelFiles" name="excel_files" accept=".xlsx,.xlsm" multiple required>
+                <div class="form-text">Pilih satu atau banyak file Excel memo bulanan. Sheet selain <code>GBR</code> akan dibaca otomatis untuk layanan GBR (Instalasi, Relokasi, Dismantle).</div>
+            </div>
+            <div class="row g-2 mb-3">
+                <div class="col-7">
+                    <label for="spkLetterMonth" class="form-label small mb-1">Bulan Surat</label>
+                    <select class="form-select form-select-sm" id="spkLetterMonth" name="letter_month">
+                        {% for m in spk_months %}
+                        <option value="{{ m }}" {% if m == spk_current_month %}selected{% endif %}>{{ m }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-5">
+                    <label for="spkLetterYear" class="form-label small mb-1">Tahun</label>
+                    <input type="number" class="form-control form-control-sm" id="spkLetterYear" name="letter_year" value="{{ spk_current_year }}" min="2020" max="2099">
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary w-100" id="spkRekapSubmit">Proses Rekap SPK</button>
+        </form>
+        <div id="spkRekapFeedback" class="mt-3" role="status" aria-live="polite"></div>
+    </div>
+</div>
+
+<script>
+(() => {
+    const form = document.getElementById('spkRekapForm');
+    const input = document.getElementById('spkExcelFiles');
+    const button = document.getElementById('spkRekapSubmit');
+    const feedback = document.getElementById('spkRekapFeedback');
+
+    form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (!input.files.length) return;
+        const data = new FormData(form);
+        button.disabled = input.disabled = true;
+        feedback.className = 'mt-3 alert alert-info';
+        feedback.textContent = `Membaca ${input.files.length} file Excel memo…`;
+
+        try {
+            const response = await fetch({{ url_for('spk_rekap.upload_memos')|tojson }}, {
+                method: 'POST',
+                body: data,
+            });
+            const result = await response.json();
+            if (!response.ok) {
+                throw new Error(result.error || 'Gagal memproses file Excel.');
+            }
+            feedback.className = 'mt-3 alert alert-success';
+            feedback.innerHTML = '';
+            const msg = document.createElement('div');
+            msg.textContent = `Berhasil membaca ${result.file_count} file: ${result.total_items} data GBR dalam ${result.group_count} dokumen SPK (${result.report_period}).`;
+            const link = document.createElement('a');
+            link.href = result.detail_url;
+            link.className = 'btn btn-sm btn-success mt-2';
+            link.textContent = 'Buka Hasil & Download Word / PDF';
+            feedback.append(msg, link);
+            window.location.href = result.detail_url;
+        } catch (err) {
+            feedback.className = 'mt-3 alert alert-danger';
+            feedback.textContent = err.message;
+        } finally {
+            button.disabled = input.disabled = false;
+        }
+    });
+})();
+</script>
